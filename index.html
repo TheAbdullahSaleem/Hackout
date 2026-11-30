@@ -4,318 +4,321 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>HACKOUT | A Hack Club YSWS</title>
-  <meta name="description" content="HACKOUT is a Hack Club YSWS about health, fitness, sports and movement. Build a project, ship it, and get real gear in return.">
-  <meta name="theme-color" content="#F1E0C0">
+  <title>HACKOUT | Hack Club</title>
+  <meta name="description" content="Build something about health, fitness or sports. We'll send you gear to go use it. A Hack Club YSWS for teens 18 and under.">
+  <meta name="theme-color" content="#E7E1D3">
   <meta property="og:title" content="HACKOUT">
-  <meta property="og:description" content="A Hack Club YSWS about health, fitness, sports and movement.">
+  <meta property="og:description" content="Build something about health, fitness or sports. We'll send you gear to go use it.">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Big+Shoulders+Display:wght@800;900&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Recursive:slnt,wght,CASL,CRSV,MONO@-15..0,300..1000,0..1,0..1,0..1&family=Nanum+Pen+Script&display=swap">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/main.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <header class="nav">
-    <div class="wrap nav__inner">
-      <a class="nav__brand" href="#top">HACKOUT</a>
-      <nav aria-label="Main">
-        <ul class="nav__links">
-          <li><a href="#how">How it works</a></li>
-          <li><a href="#ideas">Ideas</a></li>
-          <li><a href="#rewards">Rewards</a></li>
-          <li><a href="#faq">FAQ</a></li>
-        </ul>
-      </nav>
-      <a class="btn btn--red btn--sm" href="#rsvp-pending" data-rsvp>RSVP</a>
-    </div>
-  </header>
+  <!-- shared filter that makes pen lines a little wobbly -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <filter id="pen">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/>
+      <feDisplacementMap in="SourceGraphic" scale="2.6"/>
+    </filter>
+  </svg>
 
-  <main id="main">
+  <a class="flag" href="https://hackclub.com/">
+    <img src="https://assets.hackclub.com/flag-orpheus-top.svg" alt="Hack Club" width="140" height="78">
+  </a>
+
+  <main class="page" id="main">
 
     <!-- Hero -->
-    <section class="hero" id="top" aria-labelledby="hero-title">
-      <svg class="hero__court" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <line x1="720" y1="0" x2="720" y2="900" class="c-red"/>
-        <circle cx="720" cy="450" r="170" class="c-red"/>
-        <circle cx="720" cy="450" r="60" class="c-pink"/>
-        <path d="M0 120 H120 A360 360 0 0 1 120 780 H0" class="c-blue"/>
-        <path d="M1440 120 H1320 A360 360 0 0 0 1320 780 H1440" class="c-blue"/>
-        <rect x="-10" y="330" width="300" height="240" class="c-green"/>
-        <rect x="1150" y="330" width="300" height="240" class="c-green"/>
-        <path d="M290 330 A120 120 0 0 1 290 570" class="c-yellow"/>
-        <path d="M1150 330 A120 120 0 0 0 1150 570" class="c-yellow"/>
-      </svg>
+    <header class="hero">
+      <p class="hero__meta">
+        <span>A Hack Club YSWS</span>
+        <span>for teens 18 and under</span>
+      </p>
 
-      <div class="wrap hero__inner">
-        <p class="hero__tag">A Hack Club YSWS</p>
-        <h1 class="hero__title" id="hero-title">
-          <span>H</span><span>A</span><span>C</span><span>K</span><span>O</span><span>U</span><span>T</span>
-        </h1>
-        <p class="hero__lead">
-          Build something about health, fitness, sports or movement. Ship it, and we'll send you real gear:
-          gym accessories, sports equipment and more.
-        </p>
-        <div class="hero__actions">
-          <a class="btn btn--red btn--lg" href="#rsvp-pending" data-rsvp>RSVP</a>
-          <a class="btn btn--light btn--lg" href="https://hackclub.enterprise.slack.com/archives/C0CMYGR0AL9" target="_blank" rel="noopener">Join #hackout</a>
-        </div>
-        <ul class="hero__facts">
-          <li>For teenagers</li>
-          <li>Any language, engine or hardware</li>
-          <li>Free to join</li>
-        </ul>
-      </div>
-    </section>
+      <h1 class="hero__title">
+        HACKOUT
+        <svg class="scribble" viewBox="0 0 600 40" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M6 26 C 90 12, 170 34, 260 20 S 430 10, 520 22 S 580 28, 594 18"/>
+          <path d="M40 34 C 140 24, 260 38, 380 28 S 520 30, 560 32"/>
+        </svg>
+      </h1>
 
-    <!-- How it works -->
-    <section class="section" id="how" aria-labelledby="how-title">
-      <div class="wrap">
-        <h2 class="section__title" id="how-title">How it works</h2>
-        <ol class="steps">
-          <li class="step">
-            <span class="step__num">1</span>
-            <h3>RSVP</h3>
-            <p>Sign up and join <a href="https://hackclub.enterprise.slack.com/archives/C0CMYGR0AL9" target="_blank" rel="noopener">#hackout</a> on the Hack Club Slack.</p>
-          </li>
-          <li class="step">
-            <span class="step__num">2</span>
-            <h3>Build</h3>
-            <p>Make anything related to health. A game, a website, a CLI tool, a hardware project, a sports invention.</p>
-          </li>
-          <li class="step">
-            <span class="step__num">3</span>
-            <h3>Ship</h3>
-            <p>Publish your code with a README and a demo that other people can try.</p>
-          </li>
-          <li class="step">
-            <span class="step__num">4</span>
-            <h3>Get gear</h3>
-            <p>Once your project is approved, we ship you rewards.</p>
-          </li>
-        </ol>
+      <p class="hero__pitch">
+        You build something about <mark class="hl">health, fitness or sports</mark>.
+        We send you gear to go use it.
+      </p>
+
+      <div class="hero__cta">
+        <a class="btn" href="#rsvp-pending" data-rsvp>RSVP &raquo;</a>
+        <a class="textlink" href="https://hackclub.enterprise.slack.com/archives/C0CMYGR0AL9" target="_blank" rel="noopener">or come say hi in #hackout &raquo;</a>
       </div>
+
+      <figure class="hero__doodle" aria-hidden="true">
+        <svg class="pen" viewBox="0 0 140 170">
+          <!-- laptop held overhead -->
+          <rect x="34" y="10" width="72" height="44" rx="4"/>
+          <path d="M26 56 H114"/>
+          <path d="M62 30 c-6 -6 -14 0 -8 7 l8 7 l8 -7 c6 -7 -2 -13 -8 -7z" class="fill-pink"/>
+          <!-- person -->
+          <circle cx="70" cy="76" r="11"/>
+          <path d="M70 87 V128"/>
+          <path d="M70 96 L48 80 L40 58"/>
+          <path d="M70 96 L92 80 L100 58"/>
+          <path d="M70 128 L54 162 M70 128 L86 162"/>
+          <!-- shaky lines + sweat -->
+          <path d="M22 34 q-6 6 0 12 M14 30 q-8 10 0 20"/>
+          <path d="M118 34 q6 6 0 12 M126 30 q8 10 0 20"/>
+          <path d="M92 70 c-3 5 -3 8 0 8 s3 -3 0 -8z" class="fill-blue"/>
+        </svg>
+        <figcaption class="note note--hero">technically a workout</figcaption>
+      </figure>
+    </header>
+
+    <!-- The plan -->
+    <section class="section" id="plan" aria-labelledby="plan-title">
+      <h2 id="plan-title">The plan</h2>
+      <p class="aside">tick them off as you go</p>
+      <ol class="plan">
+        <li>
+          <input type="checkbox" id="step1">
+          <label for="step1"><strong>RSVP</strong> so we know you're in.</label>
+          <a class="plan__link" href="#rsvp-pending" data-rsvp>RSVP &raquo;</a>
+        </li>
+        <li>
+          <input type="checkbox" id="step2">
+          <label for="step2"><strong>Join #hackout</strong> on the Hack Club Slack and tell us what you want to make.</label>
+          <a class="plan__link" href="https://hackclub.enterprise.slack.com/archives/C0CMYGR0AL9" target="_blank" rel="noopener">Open Slack &raquo;</a>
+        </li>
+        <li>
+          <input type="checkbox" id="step3">
+          <label for="step3"><strong>Build it.</strong> A game, a website, a CLI tool, some hardware, a sports invention. Anything, as long as it's about health.</label>
+        </li>
+        <li>
+          <input type="checkbox" id="step4">
+          <label for="step4"><strong>Ship it.</strong> Put the code on GitHub with a README and a way for people to try it.</label>
+        </li>
+        <li>
+          <input type="checkbox" id="step5">
+          <label for="step5"><strong>Check your mailbox.</strong> Once your project is approved, we ship you gear :)</label>
+        </li>
+      </ol>
     </section>
 
     <!-- Ideas -->
-    <section class="section section--tight" id="ideas" aria-labelledby="ideas-title">
-      <div class="wrap">
-        <h2 class="section__title" id="ideas-title">What you can build</h2>
-        <p class="section__lead">Health covers a lot: exercise, sport, sleep, food, posture, mental health, accessibility. If your project helps someone move more or feel better, it fits.</p>
+    <section class="section" id="ideas" aria-labelledby="ideas-title">
+      <h2 id="ideas-title">Ideas to steal</h2>
+      <p>Health is a big word. Exercise, sports, sleep, food, posture, mental health. If your project helps someone move more or feel better, it counts. Here are a few to get you going:</p>
 
-        <ol class="track">
-          <li class="lane">
-            <span class="lane__num" aria-hidden="true">1</span>
-            <div>
-              <h3>Games</h3>
-              <p>A platformer you control with squats. A step counter that levels up your character.</p>
-            </div>
-          </li>
-          <li class="lane">
-            <span class="lane__num" aria-hidden="true">2</span>
-            <div>
-              <h3>Websites and apps</h3>
-              <p>A training planner for your team. A water tracker you share with friends.</p>
-            </div>
-          </li>
-          <li class="lane">
-            <span class="lane__num" aria-hidden="true">3</span>
-            <div>
-              <h3>CLI tools</h3>
-              <p>Stretch reminders in your terminal. A guided breathing timer.</p>
-            </div>
-          </li>
-          <li class="lane">
-            <span class="lane__num" aria-hidden="true">4</span>
-            <div>
-              <h3>Hardware</h3>
-              <p>A jump rope counter. A reaction-time light pad. A posture sensor.</p>
-            </div>
-          </li>
-          <li class="lane">
-            <span class="lane__num" aria-hidden="true">5</span>
-            <div>
-              <h3>Sports inventions</h3>
-              <p>A free throw tracker. A new drill. A new game to play at recess.</p>
-            </div>
-          </li>
-          <li class="lane">
-            <span class="lane__num" aria-hidden="true">6</span>
-            <div>
-              <h3>Something else</h3>
-              <p>Sleep, nutrition, mental health, adaptive sports. Bring your own idea.</p>
-            </div>
-          </li>
-        </ol>
-      </div>
+      <ul class="cards">
+        <li class="card">
+          <svg class="pen" viewBox="0 0 120 80" aria-hidden="true">
+            <path d="M30 26 H90 C102 26 108 36 110 48 L112 58 C113 68 102 72 96 64 L88 56 H32 L24 64 C18 72 7 68 8 58 L10 48 C12 36 18 26 30 26 Z" class="fill-yellow"/>
+            <path d="M32 38 V52 M25 45 H39"/>
+            <circle cx="82" cy="42" r="3"/><circle cx="91" cy="48" r="3"/>
+            <path d="M104 8 c-3 5 -3 8 0 8 s3 -3 0 -8z M112 14 c-2 4 -2 6 0 6 s2 -2 0 -6z"/>
+          </svg>
+          <h3>A game</h3>
+          <p>A platformer where you jump by doing squats in front of your webcam.</p>
+        </li>
+        <li class="card">
+          <svg class="pen" viewBox="0 0 120 80" aria-hidden="true">
+            <rect x="14" y="8" width="92" height="64" rx="4"/>
+            <path d="M14 20 H106"/>
+            <circle cx="21" cy="14" r="2"/><circle cx="28" cy="14" r="2"/><circle cx="35" cy="14" r="2"/>
+            <path d="M60 62 C40 50 40 34 52 34 C56 34 60 38 60 42 C60 38 64 34 68 34 C80 34 80 50 60 62Z" class="fill-pink"/>
+          </svg>
+          <h3>A website</h3>
+          <p>A water tracker where you and your friends keep streaks going.</p>
+        </li>
+        <li class="card">
+          <svg class="pen" viewBox="0 0 120 80" aria-hidden="true">
+            <rect x="10" y="8" width="100" height="64" rx="4"/>
+            <text x="20" y="36" class="mono">$ stretch</text>
+            <text x="20" y="56" class="mono mono--small">&gt; stand up :)</text>
+          </svg>
+          <h3>A CLI tool</h3>
+          <p>A command that reminds you to stand up and stretch every hour.</p>
+        </li>
+        <li class="card">
+          <svg class="pen" viewBox="0 0 120 80" aria-hidden="true">
+            <rect x="18" y="22" width="12" height="34" rx="6" class="fill-blue"/>
+            <rect x="90" y="22" width="12" height="34" rx="6" class="fill-blue"/>
+            <path d="M24 56 C24 84 96 84 96 56"/>
+            <rect x="44" y="6" width="34" height="20" rx="3"/>
+            <text x="50" y="21" class="mono mono--small">137</text>
+            <path d="M30 28 L44 18"/>
+          </svg>
+          <h3>Some hardware</h3>
+          <p>A jump rope that counts your jumps and shows your best score.</p>
+        </li>
+        <li class="card">
+          <svg class="pen" viewBox="0 0 120 80" aria-hidden="true">
+            <rect x="38" y="4" width="44" height="30" rx="2"/>
+            <rect x="52" y="16" width="16" height="12"/>
+            <ellipse cx="60" cy="38" rx="15" ry="4"/>
+            <path d="M46 39 L50 60 H70 L74 39 M52 60 L56 40 M68 60 L64 40"/>
+            <circle cx="98" cy="58" r="11" class="fill-orange"/>
+            <path d="M87 58 H109 M98 47 V69"/>
+            <path d="M90 40 Q84 26 76 30" stroke-dasharray="3 5"/>
+          </svg>
+          <h3>A sports invention</h3>
+          <p>Something that tracks your free throw percentage over a season.</p>
+        </li>
+        <li class="card">
+          <svg class="pen" viewBox="0 0 120 80" aria-hidden="true">
+            <path d="M58 10 A30 30 0 1 0 88 56 A24 24 0 1 1 58 10Z" class="fill-yellow"/>
+            <text x="82" y="26" class="hand">z</text>
+            <text x="92" y="16" class="hand hand--big">z</text>
+          </svg>
+          <h3>Anything else</h3>
+          <p>A sleep tracker, a meal planner, a calm-down timer. Your call.</p>
+        </li>
+      </ul>
     </section>
 
     <!-- Rewards -->
-    <section class="section" id="rewards" aria-labelledby="rewards-title">
-      <div class="wrap">
-        <h2 class="section__title" id="rewards-title">Rewards</h2>
-        <p class="section__lead">Ship a project and we'll send you equipment you can actually use. Some examples:</p>
+    <section class="section" id="gear" aria-labelledby="gear-title">
+      <h2 id="gear-title">What you get</h2>
+      <p>Real stuff for your body, not just stickers. We're putting together gym accessories, sports equipment and fitness gear, things like:</p>
 
-        <div class="pegboard">
-          <ul class="gear">
-            <li class="gear__item">
-              <svg viewBox="0 0 140 200" aria-hidden="true">
-                <path d="M70 0V14M70 14L46 24M70 14L94 24" class="s"/>
-                <path d="M46 56C6 128 30 192 70 192S134 128 94 56" fill="none" stroke="#1E1B2E" stroke-width="10"/>
-                <path d="M46 56C6 128 30 192 70 192S134 128 94 56" fill="none" stroke="#E04A2F" stroke-width="5"/>
-                <rect x="37" y="20" width="18" height="42" rx="9" fill="#F2B530" class="s"/>
-                <rect x="85" y="20" width="18" height="42" rx="9" fill="#F2B530" class="s"/>
-              </svg>
-              <span>Jump ropes</span>
-            </li>
-            <li class="gear__item">
-              <svg viewBox="0 0 140 200" aria-hidden="true">
-                <path d="M70 0V24" class="s"/>
-                <rect x="63" y="58" width="14" height="88" rx="4" fill="#CFC9BD" class="s"/>
-                <rect x="38" y="24" width="64" height="24" rx="7" fill="#2F4FD6" class="s"/>
-                <rect x="46" y="46" width="48" height="14" rx="4" fill="#2F4FD6" class="s"/>
-                <rect x="46" y="144" width="48" height="14" rx="4" fill="#2F4FD6" class="s"/>
-                <rect x="38" y="156" width="64" height="24" rx="7" fill="#2F4FD6" class="s"/>
-              </svg>
-              <span>Dumbbells</span>
-            </li>
-            <li class="gear__item">
-              <svg viewBox="0 0 140 200" aria-hidden="true">
-                <path d="M70 0V20M70 20L26 84M70 20L114 84M70 20L50 62M70 20L90 62" fill="none" stroke="#1E1B2E" stroke-width="2" stroke-dasharray="4 4"/>
-                <circle cx="70" cy="122" r="54" fill="#E9782E" class="s"/>
-                <path d="M16 122H124M70 68V176M32 84C56 106 56 138 32 160M108 84C84 106 84 138 108 160" fill="none" class="s"/>
-              </svg>
-              <span>Balls</span>
-            </li>
-            <li class="gear__item">
-              <svg viewBox="0 0 140 200" aria-hidden="true">
-                <path d="M70 0V14" class="s"/>
-                <circle cx="70" cy="20" r="7" fill="none" class="s"/>
-                <rect x="56" y="27" width="28" height="20" rx="5" fill="#EE9CBF" class="s"/>
-                <path d="M52 47H88L96 64V180A12 12 0 0 1 84 192H56A12 12 0 0 1 44 180V64Z" fill="#A7D5E6" class="s"/>
-                <rect x="44" y="108" width="52" height="34" fill="#FFF8EC" class="s"/>
-              </svg>
-              <span>Water bottles</span>
-            </li>
-            <li class="gear__item">
-              <svg viewBox="0 0 140 200" aria-hidden="true">
-                <path d="M70 0V16" class="s"/>
-                <ellipse cx="70" cy="104" rx="28" ry="86" fill="none" stroke="#1E1B2E" stroke-width="17"/>
-                <ellipse cx="70" cy="104" rx="28" ry="86" fill="none" stroke="#1E9468" stroke-width="11"/>
-              </svg>
-              <span>Resistance bands</span>
-            </li>
-            <li class="gear__item">
-              <svg viewBox="0 0 140 200" aria-hidden="true">
-                <path d="M70 0V12M70 12L42 46M70 12L98 46" fill="none" class="s"/>
-                <rect x="40" y="38" width="60" height="148" rx="12" fill="#8E7CF0" class="s"/>
-                <ellipse cx="70" cy="40" rx="30" ry="9" fill="#B6A9FF" class="s"/>
-                <rect x="37" y="66" width="66" height="12" rx="3" fill="#1E1B2E"/>
-                <rect x="37" y="146" width="66" height="12" rx="3" fill="#1E1B2E"/>
-              </svg>
-              <span>Yoga mats</span>
-            </li>
-            <li class="gear__item">
-              <svg viewBox="0 0 140 200" aria-hidden="true">
-                <path d="M70 0V28" class="s"/>
-                <rect x="61" y="28" width="18" height="16" rx="4" fill="#E04A2F" class="s"/>
-                <circle cx="70" cy="104" r="58" fill="#FFF8EC" stroke="#1E1B2E" stroke-width="4"/>
-                <path d="M70 104V62" stroke="#E04A2F" stroke-width="4" stroke-linecap="round"/>
-                <circle cx="70" cy="104" r="5" fill="#1E1B2E"/>
-              </svg>
-              <span>Stopwatches</span>
-            </li>
-          </ul>
-        </div>
-        <p class="note">The full reward list and how to earn each item will be posted in <a href="https://hackclub.enterprise.slack.com/archives/C0CMYGR0AL9" target="_blank" rel="noopener">#hackout</a>.</p>
-      </div>
+      <ul class="gear">
+        <li>
+          <svg class="pen" viewBox="0 0 90 90" aria-hidden="true">
+            <rect x="18" y="8" width="10" height="28" rx="5" class="fill-yellow"/>
+            <rect x="62" y="8" width="10" height="28" rx="5" class="fill-yellow"/>
+            <path d="M23 36 C10 94 80 94 67 36"/>
+          </svg>
+          <span>jump ropes</span>
+        </li>
+        <li>
+          <svg class="pen" viewBox="0 0 90 90" aria-hidden="true">
+            <rect x="8" y="28" width="12" height="34" rx="3" class="fill-blue"/>
+            <rect x="20" y="34" width="8" height="22" rx="2"/>
+            <path d="M28 45 H62"/>
+            <rect x="62" y="34" width="8" height="22" rx="2"/>
+            <rect x="70" y="28" width="12" height="34" rx="3" class="fill-blue"/>
+          </svg>
+          <span>dumbbells</span>
+        </li>
+        <li>
+          <svg class="pen" viewBox="0 0 90 90" aria-hidden="true">
+            <rect x="37" y="6" width="16" height="10" rx="2"/>
+            <path d="M36 16 H54 V24 L60 32 V78 A6 6 0 0 1 54 84 H36 A6 6 0 0 1 30 78 V32 L36 24 Z" class="fill-blue"/>
+            <path d="M30 50 q7 -4 15 0 t15 0"/>
+          </svg>
+          <span>water bottles</span>
+        </li>
+        <li>
+          <svg class="pen" viewBox="0 0 90 90" aria-hidden="true">
+            <circle cx="45" cy="45" r="32" class="fill-orange"/>
+            <path d="M13 45 H77 M45 13 V77 M23 23 C35 35 35 55 23 67 M67 23 C55 35 55 55 67 67"/>
+          </svg>
+          <span>balls</span>
+        </li>
+        <li>
+          <svg class="pen" viewBox="0 0 90 90" aria-hidden="true">
+            <rect x="8" y="30" width="62" height="30" rx="4" class="fill-green"/>
+            <ellipse cx="70" cy="45" rx="9" ry="15"/>
+            <path d="M70 45 c3 -2 3 -6 0 -6 s-5 4 -3 8 s8 4 8 -2"/>
+          </svg>
+          <span>yoga mats</span>
+        </li>
+        <li>
+          <svg class="pen" viewBox="0 0 90 90" aria-hidden="true">
+            <rect x="38" y="6" width="14" height="10" rx="2"/>
+            <circle cx="45" cy="50" r="32" class="fill-pink"/>
+            <path d="M45 50 V28 M45 50 L58 58"/>
+          </svg>
+          <span>stopwatches</span>
+        </li>
+      </ul>
+
+      <p class="aside aside--block">+ more. The full list, and how you earn each thing, goes up in #hackout.</p>
     </section>
 
-    <!-- Community -->
-    <section class="community" id="community" aria-labelledby="community-title">
-      <div class="wrap community__inner">
-        <div>
-          <h2 class="section__title" id="community-title">Join #hackout</h2>
-          <p>Everything happens in the #hackout channel on the Hack Club Slack. Share what you're working on, ask for help and see what other people are building.</p>
-          <a class="btn btn--yellow btn--lg" href="https://hackclub.enterprise.slack.com/archives/C0CMYGR0AL9" target="_blank" rel="noopener">Open #hackout</a>
-        </div>
-        <ol class="checklist">
-          <li><div><strong>RSVP</strong> so we know you're in. <a href="#rsvp-pending" data-rsvp>RSVP here</a>.</div></li>
-          <li><div><strong>Join #hackout</strong> and say hi.</div></li>
-          <li><div><strong>Upvote the project</strong> to help HACKOUT happen.</div></li>
-          <li><div><strong>Send questions and feedback</strong> in the thread or by DM.</div></li>
-        </ol>
+    <!-- Requirements -->
+    <section class="section" id="rules" aria-labelledby="rules-title">
+      <h2 id="rules-title">The rules</h2>
+      <ul class="rules">
+        <li>You're a teenager, 18 or under.</li>
+        <li>Your project is about health, fitness, sports or movement.</li>
+        <li>It's open source, with a README that explains what it does.</li>
+        <li>We can try it: a live link, a download, or a video if it's hardware.</li>
+        <li>You made it. Using libraries and tutorials is fine, copying a whole project isn't.</li>
+      </ul>
+    </section>
+
+    <!-- Slack -->
+    <section class="section slack" id="community" aria-labelledby="slack-title">
+      <h2 id="slack-title">Come hang out</h2>
+      <p>Everything happens in <a href="https://hackclub.enterprise.slack.com/archives/C0CMYGR0AL9" target="_blank" rel="noopener"><strong>#hackout</strong></a> on the Hack Club Slack. Post what you're working on, get help when you're stuck, and see what everyone else is building.</p>
+      <p>A few ways to help us out:</p>
+      <ul class="asks">
+        <li><a href="#rsvp-pending" data-rsvp>RSVP</a> so we know how many people are coming.</li>
+        <li>Upvote the project. It really helps HACKOUT get off the ground.</li>
+        <li>Questions or feedback? Post in the thread or DM us. We read all of it.</li>
+      </ul>
+      <div class="slack__cta">
+        <a class="btn" href="https://hackclub.enterprise.slack.com/archives/C0CMYGR0AL9" target="_blank" rel="noopener">Join #hackout &raquo;</a>
       </div>
     </section>
 
     <!-- FAQ -->
     <section class="section" id="faq" aria-labelledby="faq-title">
-      <div class="wrap wrap--narrow">
-        <h2 class="section__title" id="faq-title">FAQ</h2>
-        <div class="faq">
-          <details>
-            <summary>What is a YSWS?</summary>
-            <p>"You Ship, We Ship." You build and ship a project, and Hack Club ships you something in return.</p>
-          </details>
-          <details>
-            <summary>Who can join?</summary>
-            <p>Teenagers. If you're not sure whether you're eligible, ask in #hackout.</p>
-          </details>
-          <details>
-            <summary>Do I need to be good at sports?</summary>
-            <p>No. You just need an idea related to health and the time to build it.</p>
-          </details>
-          <details>
-            <summary>What counts as a health project?</summary>
-            <p>Anything to do with fitness, sports, movement, sleep, nutrition, posture, mental health or accessibility.</p>
-          </details>
-          <details>
-            <summary>Which languages and tools can I use?</summary>
-            <p>Any of them. Software and hardware projects are both welcome.</p>
-          </details>
-          <details>
-            <summary>I'm a beginner. Can I take part?</summary>
-            <p>Yes. Start with something small and ask for help in the channel when you get stuck.</p>
-          </details>
-          <details>
-            <summary>Does it cost anything?</summary>
-            <p>No, it's free.</p>
-          </details>
-          <details>
-            <summary>When is the deadline?</summary>
-            <p>Dates will be announced in #hackout.</p>
-          </details>
-          <details>
-            <summary>Can my project give health advice?</summary>
-            <p>Your project can track, teach and motivate, but it shouldn't act like a doctor. For anything medical, point people to a professional.</p>
-          </details>
-        </div>
+      <h2 id="faq-title">Questions</h2>
+      <div class="faq">
+        <details>
+          <summary>What's a YSWS?</summary>
+          <p>"You Ship, We Ship." You build and ship a project, and Hack Club ships you something real in return.</p>
+        </details>
+        <details>
+          <summary>Do I have to be sporty?</summary>
+          <p>Nope. Plenty of good health projects come from people who don't like the gym. You just need an idea and time to build it.</p>
+        </details>
+        <details>
+          <summary>What can I use to build it?</summary>
+          <p>Whatever you want. Any language, any engine, any microcontroller.</p>
+        </details>
+        <details>
+          <summary>I've never shipped anything. Can I join?</summary>
+          <p>Yes! Start small. Ask in #hackout when you get stuck, someone will help.</p>
+        </details>
+        <details>
+          <summary>Does it cost anything?</summary>
+          <p>No, it's free.</p>
+        </details>
+        <details>
+          <summary>When's the deadline?</summary>
+          <p>We'll post the dates in #hackout.</p>
+        </details>
+        <details>
+          <summary>Can my project give health advice?</summary>
+          <p>It can track, teach and motivate. It shouldn't act like a doctor. If something's medical, point people to a real one.</p>
+        </details>
+        <details>
+          <summary>I have a question that isn't here.</summary>
+          <p>Ask in the <a href="https://hackclub.enterprise.slack.com/archives/C0CMYGR0AL9" target="_blank" rel="noopener">#hackout thread</a> or DM us on Slack.</p>
+        </details>
       </div>
     </section>
 
-    <!-- Contact -->
-    <section class="contact" aria-labelledby="contact-title">
-      <div class="wrap wrap--narrow">
-        <h2 class="section__title" id="contact-title">Questions or feedback?</h2>
-        <p>Post in the <a href="https://hackclub.enterprise.slack.com/archives/C0CMYGR0AL9" target="_blank" rel="noopener">#hackout thread</a> or send us a DM on Slack. We read everything, and feedback helps us shape the program.</p>
-        <div class="contact__actions">
-          <a class="btn btn--red btn--lg" href="#rsvp-pending" data-rsvp>RSVP</a>
-          <a class="btn btn--light btn--lg" href="https://hackclub.enterprise.slack.com/archives/C0CMYGR0AL9" target="_blank" rel="noopener">Ask in #hackout</a>
-        </div>
-      </div>
-    </section>
-
+    <footer class="footer">
+      <svg class="pen footer__runner" viewBox="0 0 100 110" aria-hidden="true">
+        <circle cx="60" cy="16" r="10"/>
+        <path d="M57 26 L48 62"/>
+        <path d="M55 36 L68 46 L78 38 M55 36 L40 44 L34 56"/>
+        <path d="M48 62 L66 74 L64 96 M48 62 L40 82 L22 90"/>
+        <path d="M10 34 H24 M6 46 H20 M12 58 H24"/>
+      </svg>
+      <p>Built by teenagers, for teenagers. HACKOUT is a <a href="https://hackclub.com/" target="_blank" rel="noopener">Hack Club</a> YSWS.</p>
+      <p class="note">now go drink some water</p>
+    </footer>
   </main>
-
-  <footer class="footer">
-    <div class="wrap footer__inner">
-      <span class="footer__brand">HACKOUT</span>
-      <span>A <a href="https://hackclub.com" target="_blank" rel="noopener">Hack Club</a> YSWS</span>
-    </div>
-  </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
