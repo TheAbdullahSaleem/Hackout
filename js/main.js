@@ -3,16 +3,7 @@
   var SLACK_URL = 'https://hackclub.enterprise.slack.com/archives/C0CMYGR0AL9';
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  function store(key, value) {
-    try {
-      if (value === undefined) return localStorage.getItem(key);
-      localStorage.setItem(key, value);
-    } catch (e) {
-      return null;
-    }
-  }
-
-  // ---------- RSVP links ----------
+  // RSVP links
   var rsvpUrl = (document.documentElement.getAttribute('data-rsvp-url') || '').trim();
   var rsvpReady = /^https?:\/\//i.test(rsvpUrl) && rsvpUrl.indexOf(PLACEHOLDER) === -1;
 
@@ -37,41 +28,11 @@
     }
     link.addEventListener('click', function (event) {
       event.preventDefault();
-      showToast('RSVPs open soon! Until then, come hang out in <a href="' + SLACK_URL + '" target="_blank" rel="noopener">#hackout</a>.');
+      showToast('RSVPs open soon! Until then, come say hi in <a href="' + SLACK_URL + '" target="_blank" rel="noopener">#hackout</a>.');
     });
   });
 
-  // ---------- Your bib number (stays the same on every visit) ----------
-  var bib = document.getElementById('bibNumber');
-  if (bib) {
-    var number = store('hackout-bib');
-    if (!/^\d{3}$/.test(number || '')) {
-      number = String(Math.floor(100 + Math.random() * 900));
-      store('hackout-bib', number);
-    }
-    bib.textContent = number;
-  }
-
-  // ---------- "Tap here for power" sign ----------
-  var sign = document.getElementById('powerSign');
-  if (sign) {
-    var text = sign.querySelector('.sign__text');
-    var original = text.innerHTML;
-    var signTimer;
-    sign.addEventListener('click', function () {
-      sign.classList.remove('is-powered');
-      void sign.offsetWidth;
-      sign.classList.add('is-powered');
-      text.innerHTML = 'Powered<br>up!';
-      clearTimeout(signTimer);
-      signTimer = setTimeout(function () {
-        sign.classList.remove('is-powered');
-        text.innerHTML = original;
-      }, 1800);
-    });
-  }
-
-  // ---------- FAQ: slide answers open and closed, one at a time ----------
+  // FAQ: slide answers open and closed, one at a time
   var faqItems = Array.prototype.slice.call(document.querySelectorAll('.faq details'));
   var canAnimate = typeof Element.prototype.animate === 'function';
 
