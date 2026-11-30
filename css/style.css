@@ -208,33 +208,45 @@ a:hover {
 
 /* Buttons and links */
 
+/* filled pill with a loose pen outline drawn around it */
 .btn {
+  position: relative;
   display: inline-block;
-  padding: 8px 24px;
+  padding: 10px 28px;
   font-family: var(--font);
   font-variation-settings: "CASL" 1;
   font-weight: 800;
-  font-size: 1.3rem;
-  line-height: 32px;
+  font-size: 1.25rem;
+  line-height: 28px;
   color: #fff;
   text-decoration: none;
   background: var(--red);
-  border: 2.5px solid var(--ink);
-  border-radius: var(--hand-border);
-  box-shadow: 3px 4px 0 var(--ink);
-  transform: rotate(-1.5deg);
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  border-radius: 999px;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.btn::after {
+  content: "";
+  position: absolute;
+  inset: -6px -9px -5px -7px;
+  border: 2px solid var(--ink);
+  border-radius: 58% 42% 55% 45% / 60% 48% 52% 40%;
+  transform: rotate(-2.5deg) translate(3px, 2px);
+  transition: transform 0.25s cubic-bezier(0.3, 1.4, 0.5, 1);
+  pointer-events: none;
 }
 
 .btn:hover {
   color: #fff;
-  transform: rotate(0deg) translateY(-2px);
-  box-shadow: 4px 6px 0 var(--ink);
+  background: #D42A43;
+}
+
+.btn:hover::after {
+  transform: rotate(1deg) translate(0, 0);
 }
 
 .btn:active {
   transform: translateY(2px);
-  box-shadow: 1px 1px 0 var(--ink);
 }
 
 .textlink {
@@ -547,10 +559,12 @@ a:hover {
   font-family: var(--hand);
   font-size: 2rem;
   color: var(--red);
+  line-height: 32px;
+  transition: transform 0.25s ease;
 }
 
-.faq details[open] summary::before {
-  content: "\2212";
+.faq details.is-open summary::before {
+  transform: rotate(45deg);
 }
 
 .faq summary:hover {
@@ -558,6 +572,7 @@ a:hover {
 }
 
 .faq details p {
+  overflow: hidden;
   padding: 0 0 var(--line) 32px;
   color: var(--muted);
 }
