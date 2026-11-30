@@ -623,6 +623,96 @@ figcaption {
   }
 }
 
+/* Orpheus working out: two-frame flipbooks */
+
+.workout {
+  display: block;
+  overflow: hidden;
+}
+
+.workout img {
+  display: block;
+  width: 200%;
+  max-width: none;
+  height: auto;
+  mix-blend-mode: multiply;
+  animation: flipbook 0.9s steps(2) infinite;
+}
+
+@keyframes flipbook {
+  to { transform: translateX(-100%); }
+}
+
+.workout--ideas {
+  float: right;
+  width: clamp(150px, 22vw, 270px);
+  margin: 0 0 1rem 1.5rem;
+}
+
+.workout--ideas img {
+  animation-duration: 0.5s;
+}
+
+.ideas,
+.faq {
+  clear: both;
+}
+
+.narrow {
+  position: relative;
+}
+
+.workout--faq,
+.workout--end {
+  float: right;
+  margin: 0 0 0.5rem 1rem;
+}
+
+.workout--faq {
+  width: 110px;
+}
+
+.workout--faq img {
+  animation-duration: 0.6s;
+}
+
+.workout--end {
+  width: 150px;
+}
+
+.workout--end img {
+  animation-duration: 1.1s;
+}
+
+/* on wide screens they work out next to the column instead of inside it */
+@media (min-width: 1240px) {
+  .workout--faq,
+  .workout--end {
+    position: absolute;
+    top: 0;
+    left: calc(100% + 1rem);
+    float: none;
+    margin: 0;
+  }
+  .workout--faq {
+    width: min(170px, calc((100vw - 760px) / 2 - 48px));
+  }
+  .workout--end {
+    width: min(230px, calc((100vw - 760px) / 2 - 48px));
+  }
+}
+
+@media (max-width: 640px) {
+  .workout--ideas {
+    width: 120px;
+    margin-left: 1rem;
+  }
+}
+
+.band li a {
+  color: var(--ink);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
