@@ -1,0 +1,1157 @@
+<!-- ═══════ RSVP LINK → replace PASTE_YOUR_RSVP_URL_HERE on the line below with your real RSVP URL ═══════ -->
+<!-- RSVP_URL: PASTE_YOUR_RSVP_URL_HERE -->
+<!doctype html>
+<html lang="en">
+<head>
+<script>
+  /* ⬇⬇⬇  RSVP LINK — paste your URL between the quotes. Every RSVP button on the page uses it.  ⬇⬇⬇ */
+  window.RSVP_URL = "PASTE_YOUR_RSVP_URL_HERE";
+  /* ⬆⬆⬆  ------------------------------------------------------------------------------------  ⬆⬆⬆ */
+  window.SLACK_URL = "https://hackclub.enterprise.slack.com/archives/C0CMYGR0AL9";
+  document.documentElement.classList.add("js");
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HACKOUT · Build anything that moves · a Hack Club YSWS</title>
+<meta name="description" content="HACKOUT is a Hack Club You Ship, We Ship about health, fitness, sports and movement. Build anything — a game, a website, a CLI, hardware, a sports invention — and we ship you real gear.">
+<meta name="theme-color" content="#F3E2C3">
+<meta property="og:title" content="HACKOUT — build anything that moves">
+<meta property="og:description" content="A Hack Club YSWS about health, fitness, sports and movement. You ship a project, we ship you real gear.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%23F5B82E' stroke='%231E1B2E' stroke-width='5'/%3E%3Cpath d='M8 34h12l5-12 7 22 6-16 4 6h14' fill='none' stroke='%23E8452C' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Big+Shoulders+Display:wght@700;800;900&family=Instrument+Serif:ital@0;1&family=Shantell+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ─────────────────────────────  TOKENS  ───────────────────────────── */
+:root{
+  --maple:#F3E2C3;      /* gym floor */
+  --maple-2:#E9D0A4;
+  --chalk:#FFF8EC;
+  --ink:#1E1B2E;        /* aubergine ink */
+  --ink-soft:#4A4560;
+  --red:#E8452C;        /* court line: tomato */
+  --red-deep:#B8452F;   /* tartan track */
+  --blue:#2C4BDB;       /* court line: royal */
+  --green:#1F9D6B;      /* court line: turf */
+  --green-deep:#157A52;
+  --yellow:#F5B82E;     /* court line: mustard */
+  --pink:#F49AC1;       /* blush — the human bit */
+  --peg:#E4CFA6;
+
+  --f-display:"Big Shoulders Display", Impact, "Arial Narrow Bold", sans-serif;
+  --f-serif:"Instrument Serif", Georgia, serif;
+  --f-body:"Atkinson Hyperlegible", system-ui, sans-serif;
+  --f-hand:"Shantell Sans", "Comic Sans MS", cursive;
+
+  --wrap:min(1220px, 100% - 2.5rem);
+  --shadow:6px 6px 0 var(--ink);
+  --radius:18px;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{
+  margin:0;color:var(--ink);font-family:var(--f-body);font-size:clamp(1rem,.95rem + .25vw,1.15rem);line-height:1.6;
+  background-color:var(--maple);
+  /* floorboards + grain */
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .28 0 0 0 0 .1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    repeating-linear-gradient(90deg, transparent 0 157px, rgba(140,85,30,.10) 157px 159px),
+    repeating-linear-gradient(0deg, transparent 0 611px, rgba(140,85,30,.06) 611px 613px);
+  overflow-x:hidden;
+}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{margin:0;line-height:.95}
+p{margin:0 0 1em}
+.wrap{width:var(--wrap);margin-inline:auto}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.hand{font-family:var(--f-hand)}
+.serif{font-family:var(--f-serif);font-style:italic;font-weight:400;letter-spacing:0}
+
+:focus-visible{outline:4px solid var(--blue);outline-offset:4px;border-radius:6px}
+::selection{background:var(--pink);color:var(--ink)}
+
+.skip{position:absolute;left:1rem;top:-4rem;z-index:100;background:var(--ink);color:var(--chalk);padding:.7rem 1.1rem;border-radius:10px;font-weight:700;text-decoration:none;transition:top .2s}
+.skip:focus{top:1rem}
+
+/* ─────────────────────────────  BUTTONS  ───────────────────────────── */
+.btn{
+  --bg:var(--yellow);
+  display:inline-flex;align-items:center;gap:.6em;
+  font-family:var(--f-display);font-weight:900;text-transform:uppercase;letter-spacing:.04em;
+  font-size:clamp(1.15rem,1rem + .6vw,1.6rem);line-height:1;
+  padding:.85em 1.25em .8em;border:3px solid var(--ink);border-radius:999px;
+  background:var(--bg);color:var(--ink);text-decoration:none;cursor:pointer;
+  box-shadow:var(--shadow);transition:transform .15s ease, box-shadow .15s ease;
+}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--ink)}
+.btn:active{transform:translate(4px,4px);box-shadow:2px 2px 0 var(--ink)}
+.btn--rsvp{--bg:var(--red);color:var(--chalk);font-size:clamp(1.5rem,1.1rem + 1.6vw,2.6rem);padding:.7em 1.3em .65em}
+.btn--rsvp .arrow{display:inline-block;transition:transform .2s}
+.btn--rsvp:hover .arrow{transform:translateX(6px) rotate(-8deg)}
+.btn--ghost{--bg:var(--chalk)}
+.btn--slack{--bg:var(--pink)}
+.btn svg{width:1.05em;height:1.05em}
+
+/* ─────────────────────────────  NAV  ───────────────────────────── */
+.nav{
+  position:sticky;top:0;z-index:50;
+  background:color-mix(in srgb, var(--maple) 88%, transparent);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  border-bottom:3px solid var(--ink);
+}
+.nav .wrap{display:flex;align-items:center;gap:1rem;padding:.6rem 0}
+.brand{display:flex;align-items:center;gap:.5rem;text-decoration:none;font-family:var(--f-display);font-weight:900;font-size:1.6rem;letter-spacing:.02em}
+.brand svg{width:34px;height:34px}
+.nav ul{display:flex;gap:.2rem;list-style:none;margin:0 0 0 auto;padding:0}
+.nav ul a{display:block;padding:.4rem .75rem;border-radius:999px;text-decoration:none;font-weight:700;font-size:.95rem}
+.nav ul a:hover{background:var(--ink);color:var(--maple)}
+.motion-toggle{
+  font:600 .85rem/1 var(--f-hand);border:2px solid var(--ink);background:var(--chalk);color:var(--ink);
+  border-radius:999px;padding:.5rem .8rem;cursor:pointer;display:inline-flex;gap:.4rem;align-items:center;white-space:nowrap
+}
+.motion-toggle:hover{background:var(--yellow)}
+.nav .btn{font-size:1.05rem;padding:.6em 1em .55em;box-shadow:3px 3px 0 var(--ink)}
+@media (max-width:860px){ .nav ul{display:none} .motion-toggle{margin-left:auto} }
+@media (max-width:420px){ .motion-toggle .label{display:none} }
+
+/* ─────────────────────────────  HERO  ───────────────────────────── */
+.hero{position:relative;overflow:hidden;padding:clamp(2rem,5vw,4rem) 0 clamp(3rem,6vw,5rem);isolation:isolate}
+.court{position:absolute;inset:0;z-index:-1;width:100%;height:100%;opacity:.7}
+.court path,.court circle,.court rect,.court line{fill:none;stroke-width:7;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.court .draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.4s cubic-bezier(.6,.1,.2,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+.eyebrow{
+  display:inline-flex;flex-wrap:wrap;align-items:center;gap:.6rem;
+  font-family:var(--f-hand);font-weight:600;font-size:clamp(.95rem,.9rem + .3vw,1.15rem);
+  background:var(--chalk);border:2.5px solid var(--ink);border-radius:999px;padding:.35rem 1rem .35rem .4rem;
+  transform:rotate(-1.5deg);box-shadow:3px 3px 0 var(--ink)
+}
+.eyebrow .dot{background:var(--green);color:var(--chalk);border-radius:999px;padding:.15rem .6rem;font-family:var(--f-display);font-weight:800;letter-spacing:.06em;font-size:.9em}
+
+.title{
+  font-family:var(--f-display);font-weight:900;text-transform:uppercase;
+  font-size:clamp(5rem,20.5vw,19.5rem);line-height:.8;letter-spacing:-.01em;
+  margin:clamp(1rem,3vw,2rem) 0 0;display:flex;justify-content:center;white-space:nowrap;user-select:none
+}
+@media (max-width:560px){ .title{font-size:25vw} }
+.title .l{
+  display:inline-block;transform-origin:50% 100%;
+  text-shadow:.035em .035em 0 var(--ink);
+  -webkit-text-stroke:.012em var(--ink);
+  cursor:pointer;will-change:transform
+}
+.title .l:nth-child(1){color:var(--red);   animation:jack 5s 0.2s infinite}
+.title .l:nth-child(2){color:var(--blue);  animation:stretch 6s 1s infinite}
+.title .l:nth-child(3){color:var(--green); animation:roll 7s 2.2s infinite}
+.title .l:nth-child(4){color:var(--chalk); animation:kick 5.5s 1.6s infinite}
+.title .l:nth-child(5){color:var(--yellow);animation:bounce 2.6s .4s infinite}
+.title .l:nth-child(6){color:var(--pink);  animation:lift 6.5s 3s infinite}
+.title .l:nth-child(7){color:var(--red);   animation:wobble 4.6s 2.6s infinite; transform-origin:50% 100%}
+@keyframes jack{0%,62%,100%{transform:none}66%{transform:scale(1.14,.86)}72%{transform:translateY(-14%) scale(.9,1.1)}78%{transform:scale(1.1,.9)}84%{transform:translateY(-10%) scale(.94,1.06)}90%{transform:scale(1.04,.96)}}
+@keyframes stretch{0%,55%,100%{transform:none}70%,80%{transform:scaleY(1.2) scaleX(.9)}88%{transform:scaleY(.94) scaleX(1.05)}}
+@keyframes roll{0%,70%{transform:none}90%{transform:rotate(-360deg) translateX(-6%)}100%{transform:rotate(-360deg)}}
+@keyframes kick{0%,60%,100%{transform:none}66%{transform:rotate(-4deg)}72%{transform:skewX(-16deg) rotate(8deg) translateX(6%)}80%{transform:rotate(-2deg)}}
+@keyframes bounce{0%,100%{transform:translateY(0) scale(1.12,.88)}8%{transform:translateY(-6%) scale(.95,1.05)}50%{transform:translateY(-34%) scale(1,1)}92%{transform:translateY(-4%) scale(.96,1.04)}}
+@keyframes lift{0%,40%,100%{transform:none}55%,72%{transform:translateY(-16%)}80%{transform:translateY(2%) scaleY(.96)}}
+@keyframes wobble{0%,50%,100%{transform:none}60%{transform:rotate(7deg)}70%{transform:rotate(-6deg)}80%{transform:rotate(4deg)}90%{transform:rotate(-2deg)}}
+.title .l.pop{animation:pop .6s cubic-bezier(.3,1.6,.5,1)!important}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.25,.8) translateY(4%)}70%{transform:scale(.9,1.15) translateY(-18%)}100%{transform:none}}
+
+.hero-grid{display:grid;grid-template-columns:1.25fr .9fr;gap:clamp(1.5rem,4vw,4rem);align-items:start;margin-top:clamp(1.5rem,4vw,3rem)}
+.lede{font-size:clamp(1.25rem,1rem + 1vw,1.85rem);line-height:1.35;max-width:32ch;margin-bottom:1.5rem}
+.lede .serif{font-size:1.25em;line-height:1}
+.lede mark{background:linear-gradient(transparent 55%, var(--pink) 55% 92%, transparent 92%);color:inherit;padding:0 .1em}
+.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.25rem;position:relative}
+.coach-note{
+  font-family:var(--f-hand);font-weight:600;color:var(--blue);font-size:1.05rem;line-height:1.2;
+  display:flex;align-items:center;gap:.4rem;transform:rotate(-4deg);max-width:13ch
+}
+.coach-note svg{width:52px;height:40px;flex:none}
+
+.hero-side{display:grid;gap:1.1rem;justify-items:start}
+.scoreboard{
+  background:var(--ink);color:var(--chalk);border-radius:14px;padding:.9rem 1.2rem 1rem;border:3px solid var(--ink);
+  box-shadow:6px 6px 0 var(--red);transform:rotate(1.5deg);width:min(100%,360px)
+}
+.scoreboard .row{display:flex;justify-content:space-between;align-items:baseline;gap:1rem}
+.scoreboard .team{font-family:var(--f-display);font-weight:800;letter-spacing:.12em;font-size:1rem;color:#cfc9e8}
+.scoreboard .digits{font-family:var(--f-display);font-weight:900;font-size:2.6rem;line-height:1;color:var(--yellow);text-shadow:0 0 12px rgba(245,184,46,.45)}
+.scoreboard .digits.zero{color:#6e6890;text-shadow:none}
+.scoreboard .clock{font-family:var(--f-hand);font-size:.85rem;color:#cfc9e8;border-top:1px dashed #5b5578;margin-top:.5rem;padding-top:.45rem}
+
+.pulse{
+  display:flex;align-items:center;gap:.8rem;background:var(--chalk);border:3px solid var(--ink);border-radius:14px;
+  padding:.6rem .9rem;box-shadow:4px 4px 0 var(--ink);transform:rotate(-1deg);width:min(100%,360px)
+}
+.pulse .heart{width:34px;height:34px;flex:none;color:var(--red);animation:beat var(--beat,.83s) infinite}
+@keyframes beat{0%,100%{transform:scale(1)}12%{transform:scale(1.22)}24%{transform:scale(.96)}36%{transform:scale(1.1)}}
+.pulse canvas{flex:1;min-width:0;height:44px;width:100%}
+.pulse .bpm{font-family:var(--f-display);font-weight:900;font-size:1.8rem;line-height:.9;text-align:right}
+.pulse .bpm small{display:block;font-family:var(--f-hand);font-weight:400;font-size:.7rem;letter-spacing:0}
+.pulse-cap{font-family:var(--f-hand);font-size:.85rem;color:var(--ink-soft);margin:-.4rem 0 0 .4rem}
+
+@media (max-width:860px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-side{grid-auto-flow:row}
+}
+
+/* ─────────────────────────────  TAPE MARQUEE  ───────────────────────────── */
+.tapes{position:relative;height:clamp(150px,18vw,210px);overflow:hidden;margin:-1rem 0 0}
+.tape{
+  position:absolute;left:-5%;width:110%;border-block:3px solid var(--ink);
+  font-family:var(--f-display);font-weight:900;text-transform:uppercase;letter-spacing:.06em;
+  font-size:clamp(1.4rem,1rem + 2vw,2.6rem);white-space:nowrap;overflow:hidden;padding:.35rem 0
+}
+.tape--a{top:22%;background:var(--yellow);transform:rotate(-3deg)}
+.tape--b{top:38%;background:var(--ink);color:var(--maple);transform:rotate(2.5deg)}
+.tape .track-in{display:inline-flex;gap:1.2em;animation:marquee 38s linear infinite;padding-left:1.2em}
+.tape--b .track-in{animation-direction:reverse;animation-duration:46s}
+.tape .track-in span::after{content:"✦";margin-left:1.2em;color:var(--red)}
+.tape--b .track-in span::after{color:var(--pink)}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* ─────────────────────────────  SECTIONS  ───────────────────────────── */
+section{position:relative}
+.sec{padding:clamp(4rem,9vw,8rem) 0}
+.sec-head{display:grid;grid-template-columns:auto 1fr;gap:.2rem 1.4rem;align-items:end;margin-bottom:clamp(2rem,5vw,4rem)}
+.quarter{
+  grid-row:span 2;font-family:var(--f-display);font-weight:900;line-height:.75;
+  font-size:clamp(5rem,12vw,10rem);color:transparent;-webkit-text-stroke:3px var(--ink);letter-spacing:-.02em
+}
+.kicker{margin:0;font-family:var(--f-hand);font-weight:700;color:var(--red);font-size:clamp(1rem,.9rem + .4vw,1.3rem);transform:rotate(-1.5deg);transform-origin:left}
+.sec-head h2{font-family:var(--f-display);font-weight:900;text-transform:uppercase;font-size:clamp(2.6rem,1.5rem + 5vw,6.2rem);letter-spacing:-.005em;max-width:16ch}
+.sec-head h2 .serif{text-transform:none;font-size:1.05em}
+.sec-intro{max-width:56ch;font-size:clamp(1.05rem,1rem + .35vw,1.3rem);margin-top:-1.5rem;margin-bottom:clamp(2rem,4vw,3rem)}
+@media (max-width:560px){ .sec-head{grid-template-columns:1fr} .quarter{grid-row:auto;font-size:4.5rem} }
+
+/* reveal */
+html.js .reveal{opacity:0;transform:translateY(28px) rotate(var(--rot,0deg));transition:opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1)}
+html.js .reveal.in{opacity:1;transform:rotate(var(--rot,0deg))}
+
+/* ─────────────────────────────  Q1 · THE PLAY (WHITEBOARD)  ───────────────────────────── */
+.board{
+  position:relative;background:var(--chalk);border:14px solid #CBC4B4;border-radius:10px;
+  box-shadow:inset 0 0 0 3px var(--ink), 0 0 0 3px var(--ink), 10px 12px 0 var(--ink);
+  padding:clamp(1.5rem,4vw,3.5rem) clamp(1.2rem,3vw,3rem) clamp(2rem,5vw,4rem);
+}
+.board::after{ /* marker tray */
+  content:"";position:absolute;left:12%;right:12%;bottom:-30px;height:14px;background:#CBC4B4;border:3px solid var(--ink);border-radius:0 0 8px 8px
+}
+.board-title{font-family:var(--f-hand);font-weight:700;font-size:clamp(1.1rem,1rem + .5vw,1.5rem);color:var(--blue);margin:0 0 1.5rem;transform:rotate(-1deg)}
+.board-title u{text-decoration-color:var(--red);text-decoration-thickness:3px;text-underline-offset:6px}
+.plays-wrap{position:relative}
+.plays{position:relative;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(1rem,2vw,2rem)}
+.play-path{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.play-path path{fill:none;stroke:var(--red);stroke-width:3;stroke-dasharray:10 9;vector-effect:non-scaling-stroke;stroke-linecap:round}
+.play{position:relative;z-index:1}
+.play h3,.play p,.play .scribble{background:var(--chalk);box-shadow:0 0 0 6px var(--chalk)}
+.play .scribble{display:inline-block}
+.play:nth-child(2){margin-top:7.5rem}
+.play:nth-child(3){margin-top:1.5rem}
+.play:nth-child(4){margin-top:8.5rem}
+.play .mark{
+  width:74px;height:74px;display:grid;place-items:center;border:3.5px solid var(--ink);border-radius:50%;
+  font-family:var(--f-display);font-weight:900;font-size:2.4rem;background:var(--chalk);margin-bottom:.8rem
+}
+.play:nth-child(even) .mark{border-radius:12px;transform:rotate(45deg)}
+.play:nth-child(even) .mark span{transform:rotate(-45deg)}
+.play:nth-child(1) .mark{color:var(--blue)}
+.play:nth-child(2) .mark{color:var(--red)}
+.play:nth-child(3) .mark{color:var(--green)}
+.play:nth-child(4) .mark{background:var(--yellow)}
+.play h3{font-family:var(--f-display);font-weight:900;text-transform:uppercase;font-size:clamp(1.6rem,1.2rem + 1vw,2.2rem);margin-bottom:.4rem}
+.play p{font-size:1rem;margin:0}
+.play .scribble{font-family:var(--f-hand);color:var(--green-deep);font-size:.9rem;display:block;margin-top:.5rem;transform:rotate(-2deg)}
+.play a{font-weight:700;text-decoration-color:var(--red);text-decoration-thickness:2px}
+@media (max-width:900px){
+  .plays{grid-template-columns:1fr 1fr}
+  .play:nth-child(n){margin-top:0}
+  .play-path{display:none}
+}
+@media (max-width:560px){
+  .plays{grid-template-columns:1fr;gap:1.6rem;padding-left:1.2rem;border-left:3px dashed var(--red)}
+}
+
+/* ─────────────────────────────  Q2 · PICK YOUR EVENT (TRACK)  ───────────────────────────── */
+.track{
+  list-style:none;margin:0;padding:0;background:var(--red-deep);color:var(--chalk);
+  border:3px solid var(--ink);border-radius:0 clamp(80px,18vw,320px) clamp(80px,18vw,320px) 0;
+  box-shadow:10px 10px 0 var(--ink);overflow:hidden;position:relative;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='1.2' numOctaves='1'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.track::after{ /* finish line */
+  content:"";position:absolute;top:0;bottom:0;right:clamp(90px,14vw,200px);width:18px;
+  background:repeating-conic-gradient(var(--chalk) 0 25%, var(--ink) 0 50%) 0 0/18px 18px;opacity:.9
+}
+.lane{
+  position:relative;display:grid;grid-template-columns:clamp(3.5rem,8vw,7rem) 1fr;gap:clamp(.8rem,2vw,2rem);align-items:center;
+  padding:clamp(1.1rem,2.4vw,1.8rem) clamp(7rem,18vw,16rem) clamp(1.1rem,2.4vw,1.8rem) clamp(1rem,2vw,1.6rem);
+  border-bottom:4px solid rgba(255,248,236,.85)
+}
+.lane:last-child{border-bottom:0}
+.lane-no{font-family:var(--f-display);font-weight:900;font-size:clamp(3.5rem,7vw,6.5rem);line-height:.8;color:var(--chalk);text-align:center;opacity:.95}
+.lane h3{font-family:var(--f-display);font-weight:900;text-transform:uppercase;font-size:clamp(1.7rem,1.2rem + 1.6vw,2.8rem);margin-bottom:.25rem}
+.lane p{margin:0 0 .6rem;max-width:52ch}
+.chips{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:.45rem}
+.chips li{background:var(--chalk);color:var(--ink);border:2px solid var(--ink);border-radius:12px;padding:.15rem .7rem;font-size:.88rem;font-family:var(--f-hand)}
+.runner{
+  position:absolute;left:clamp(4rem,9vw,8rem);top:50%;width:26px;height:26px;border-radius:50%;
+  background:var(--yellow);border:3px solid var(--ink);transform:translate(0,-50%);opacity:0;pointer-events:none
+}
+.lane:hover .runner,.lane:focus-within .runner{animation:sprint 1.1s cubic-bezier(.5,0,.2,1) forwards}
+@keyframes sprint{0%{opacity:1;left:clamp(4rem,9vw,8rem)}85%{opacity:1}100%{left:calc(100% - clamp(80px,12vw,170px));opacity:1}}
+.lane:nth-child(2) .runner{background:var(--pink)}
+.lane:nth-child(3) .runner{background:var(--green)}
+.lane:nth-child(4) .runner{background:var(--blue)}
+.lane:nth-child(5) .runner{background:var(--chalk)}
+@media (max-width:640px){
+  .track{border-radius:0 60px 60px 0}
+  .track::after{right:26px;width:12px;background-size:12px 12px}
+  .lane{grid-template-columns:2.6rem 1fr;padding-right:3.6rem}
+}
+
+/* idea generator */
+.spinner{
+  margin-top:clamp(2.5rem,5vw,4rem);display:grid;grid-template-columns:auto 1fr;gap:1.5rem 2rem;align-items:center;
+  background:var(--blue);color:var(--chalk);border:3px solid var(--ink);border-radius:var(--radius);
+  padding:clamp(1.4rem,3vw,2.4rem);box-shadow:var(--shadow);transform:rotate(-.6deg)
+}
+.spinner h3{font-family:var(--f-display);font-weight:900;text-transform:uppercase;font-size:clamp(1.6rem,1.2rem + 1.2vw,2.4rem)}
+.spinner .hint{font-family:var(--f-hand);font-size:.95rem;margin:.3rem 0 0;opacity:.92}
+.idea-card{
+  grid-column:1/-1;background:var(--chalk);color:var(--ink);border:3px solid var(--ink);border-radius:12px;
+  padding:1.1rem 1.3rem;font-family:var(--f-hand);font-weight:600;font-size:clamp(1.2rem,1rem + 1vw,1.8rem);line-height:1.3;
+  min-height:3.2em;transform:rotate(.8deg)
+}
+.idea-card b{color:var(--red);font-weight:700}
+.idea-card i{color:var(--blue);font-style:normal;text-decoration:underline wavy var(--yellow);text-underline-offset:5px}
+.idea-card .for{color:var(--green-deep)}
+.idea-card.flip{animation:flip .45s ease}
+@keyframes flip{0%{transform:rotate(.8deg) scaleY(1)}45%{transform:rotate(.8deg) scaleY(.05)}100%{transform:rotate(.8deg) scaleY(1)}}
+.spinner .btn{--bg:var(--yellow);justify-self:end}
+.whistle{width:1.3em!important;height:1.3em!important}
+@media (max-width:640px){ .spinner{grid-template-columns:1fr} .spinner .btn{justify-self:start} }
+
+/* ─────────────────────────────  HALFTIME · BREATHE  ───────────────────────────── */
+.halftime{background:var(--ink);color:var(--maple);padding:clamp(4rem,9vw,7rem) 0;overflow:hidden;
+  border-block:3px solid var(--ink)}
+.halftime .wrap{display:grid;grid-template-columns:1fr auto;gap:clamp(2rem,6vw,6rem);align-items:center}
+.halftime .kicker{color:var(--yellow)}
+.halftime h2{font-family:var(--f-serif);font-weight:400;font-style:italic;font-size:clamp(2.4rem,1.5rem + 4vw,5.2rem);line-height:1;margin:.6rem 0 1.2rem;max-width:14ch}
+.halftime p{max-width:46ch;color:#E9DDF0;font-size:clamp(1.05rem,1rem + .3vw,1.25rem)}
+.lung{position:relative;width:clamp(220px,32vw,380px);aspect-ratio:1;display:grid;place-items:center}
+.lung .ring{position:absolute;inset:0;border-radius:50%;border:2px dashed rgba(244,154,193,.45)}
+.lung .ring:nth-child(2){inset:12%;border-style:solid;border-color:rgba(245,184,46,.35)}
+.lung .orb{
+  width:62%;aspect-ratio:1;border-radius:50%;background:var(--pink);border:3px solid var(--maple);
+  animation:breathe 10s ease-in-out infinite;display:grid;place-items:center;box-shadow:0 0 0 10px rgba(244,154,193,.15)
+}
+.lung .words{position:relative;font-family:var(--f-hand);font-weight:700;color:var(--ink);font-size:clamp(1rem,.9rem + .6vw,1.4rem);text-align:center}
+.lung .words span{position:absolute;left:50%;top:50%;translate:-50% -50%;white-space:nowrap}
+.lung .w-in{animation:win 10s infinite}
+.lung .w-out{animation:wout 10s infinite}
+@keyframes breathe{0%,100%{transform:scale(.62)}40%,50%{transform:scale(1.28)}}
+@keyframes win{0%,45%{opacity:1}50%,95%{opacity:0}100%{opacity:1}}
+@keyframes wout{0%,45%{opacity:0}50%,95%{opacity:1}100%{opacity:0}}
+@media (max-width:760px){ .halftime .wrap{grid-template-columns:1fr;justify-items:center;text-align:center} .halftime h2,.halftime p{margin-inline:auto} }
+
+/* ─────────────────────────────  Q3 · EQUIPMENT ROOM (PEGBOARD)  ───────────────────────────── */
+.pegboard{
+  background-color:var(--peg);
+  background-image:radial-gradient(circle, rgba(30,27,46,.32) 3px, transparent 3.6px);
+  background-size:30px 30px;background-position:15px 15px;
+  border:3px solid var(--ink);border-radius:var(--radius);box-shadow:10px 10px 0 var(--ink);
+  padding:clamp(1.5rem,4vw,3rem) clamp(1rem,3vw,2.5rem) clamp(1.5rem,3vw,2.5rem)
+}
+.gear{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:clamp(1.2rem,3vw,2.5rem) 1rem}
+.gear li{display:flex;flex-direction:column;align-items:center}
+.gear .peg{width:16px;height:16px;border-radius:50%;background:#8B8478;border:3px solid var(--ink);position:relative;z-index:2}
+.gear figure{margin:-4px 0 0;display:flex;flex-direction:column;align-items:center;transform-origin:50% 0;cursor:pointer}
+.gear li:hover figure,.gear figure.swing{animation:swing 1.6s ease-out}
+@keyframes swing{0%{transform:rotate(0)}15%{transform:rotate(10deg)}35%{transform:rotate(-8deg)}55%{transform:rotate(5deg)}75%{transform:rotate(-2.5deg)}100%{transform:rotate(0)}}
+.gear svg{width:120px;height:170px;overflow:visible}
+.gear svg *{stroke-linecap:round;stroke-linejoin:round}
+.gear figcaption{
+  margin-top:.4rem;background:var(--chalk);border:2px solid var(--ink);border-radius:4px 4px 4px 14px;padding:.2rem .7rem;
+  font-family:var(--f-hand);font-weight:600;font-size:.95rem;transform:rotate(-3deg);text-align:center
+}
+.gear li:nth-child(even) figcaption{transform:rotate(3deg)}
+@media (max-width:560px){ .gear{grid-template-columns:1fr 1fr} .gear svg{width:92px;height:130px} .gear figcaption{font-size:.85rem} }
+.stopwatch-hand{transform-origin:70px 104px;animation:tick 6s steps(60) infinite}
+@keyframes tick{to{transform:rotate(360deg)}}
+
+.gear-note{
+  display:grid;grid-template-columns:1fr auto;gap:1.5rem;align-items:center;margin-top:clamp(2rem,4vw,3rem);
+}
+.receipt{
+  background:var(--chalk);border:3px solid var(--ink);padding:1.2rem 1.4rem;max-width:62ch;position:relative;
+  box-shadow:6px 6px 0 var(--ink);
+  -webkit-mask:radial-gradient(circle 7px at 50% 100%, transparent 98%, #000) 0 0/22px 100% repeat-x;
+  mask:radial-gradient(circle 7px at 50% 100%, transparent 98%, #000) 0 0/22px 100% repeat-x;
+  padding-bottom:1.8rem
+}
+.receipt h3{font-family:var(--f-display);font-weight:900;text-transform:uppercase;font-size:1.6rem;margin-bottom:.5rem}
+.receipt ul{margin:0;padding-left:1.2rem}
+.receipt li{margin:.25rem 0}
+.receipt li::marker{content:"✓  ";color:var(--green-deep);font-weight:700}
+.stamp{
+  font-family:var(--f-display);font-weight:900;text-transform:uppercase;text-align:center;line-height:.95;
+  color:var(--red);border:4px solid var(--red);border-radius:12px;padding:.6rem 1rem;transform:rotate(-9deg);
+  font-size:clamp(1.3rem,1rem + 1vw,2rem);letter-spacing:.05em;opacity:.9;mix-blend-mode:multiply
+}
+.stamp small{display:block;font-size:.55em;letter-spacing:.12em}
+@media (max-width:700px){ .gear-note{grid-template-columns:1fr} .stamp{justify-self:start} }
+
+/* ─────────────────────────────  OT · LOCKER ROOM (CORKBOARD)  ───────────────────────────── */
+.locker{background:var(--green-deep);color:var(--chalk);border-block:3px solid var(--ink);overflow:hidden}
+.locker .quarter{-webkit-text-stroke-color:var(--chalk)}
+.locker .kicker{color:var(--yellow)}
+.locker-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(2rem,5vw,4rem);align-items:start}
+.channel{
+  background:var(--ink);border:3px solid var(--chalk);border-radius:var(--radius);padding:clamp(1.5rem,3vw,2.4rem);
+  box-shadow:8px 8px 0 var(--yellow);transform:rotate(-1deg)
+}
+.channel .hash{font-family:var(--f-display);font-weight:900;font-size:clamp(3.4rem,2rem + 6vw,7.5rem);line-height:.85;color:var(--yellow);word-break:break-word}
+.channel .hash span{color:var(--pink)}
+.channel p{margin:1rem 0 1.4rem;color:#E9DDF0;max-width:42ch}
+.channel .btn{--bg:var(--pink)}
+.notes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}
+.note{
+  position:relative;color:var(--ink);padding:1.4rem 1.1rem 1.1rem;font-family:var(--f-hand);font-size:1.02rem;line-height:1.35;
+  box-shadow:4px 5px 0 rgba(0,0,0,.28);min-height:150px
+}
+.note::before{ /* tape */
+  content:"";position:absolute;top:-12px;left:50%;width:74px;height:24px;translate:-50% 0;rotate:-4deg;
+  background:rgba(255,248,236,.72);border:1px solid rgba(30,27,46,.15)
+}
+.note strong{display:block;font-family:var(--f-display);font-weight:900;text-transform:uppercase;font-size:1.45rem;letter-spacing:.02em;margin-bottom:.3rem}
+.note a{font-weight:700}
+.note:nth-child(1){background:var(--yellow);--rot:-3deg}
+.note:nth-child(2){background:var(--pink);--rot:2.5deg;margin-top:1.4rem}
+.note:nth-child(3){background:var(--chalk);--rot:1.5deg}
+.note:nth-child(4){background:#BFD7FF;--rot:-2deg;margin-top:1.4rem}
+html:not(.js) .note{transform:rotate(var(--rot))}
+@media (max-width:860px){ .locker-grid{grid-template-columns:1fr} }
+@media (max-width:480px){ .notes{grid-template-columns:1fr} .note:nth-child(n){margin-top:0} }
+
+/* ─────────────────────────────  TIMEOUT · FAQ (CLIPBOARD)  ───────────────────────────── */
+.clipboard{
+  position:relative;max-width:920px;margin-inline:auto;background:#C48A4E;border:3px solid var(--ink);border-radius:22px;
+  padding:clamp(3.2rem,6vw,4.5rem) clamp(.8rem,2.5vw,1.8rem) clamp(1rem,2.5vw,1.8rem);box-shadow:10px 10px 0 var(--ink)
+}
+.clipboard::before{ /* clip */
+  content:"";position:absolute;top:-22px;left:50%;translate:-50% 0;width:180px;height:62px;
+  background:#A9A39A;border:3px solid var(--ink);border-radius:14px 14px 22px 22px;
+  box-shadow:inset 0 -10px 0 #8C867E
+}
+.sheet{background:var(--chalk);border:3px solid var(--ink);border-radius:6px;padding:clamp(.6rem,2vw,1.4rem) clamp(.8rem,3vw,2rem);
+  background-image:repeating-linear-gradient(transparent 0 37px, rgba(44,75,219,.13) 37px 38px)}
+.faq details{border-bottom:2px dashed rgba(30,27,46,.3)}
+.faq details:last-child{border-bottom:0}
+.faq summary{
+  list-style:none;cursor:pointer;display:grid;grid-template-columns:auto 1fr;gap:1rem;align-items:center;
+  padding:1rem .2rem;font-weight:700;font-size:clamp(1.05rem,1rem + .4vw,1.3rem)
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{
+  content:"";width:28px;height:28px;border:3px solid var(--ink);border-radius:6px;background:var(--chalk);transition:background .2s
+}
+.faq details[open] summary::before{
+  background:var(--yellow) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 13l5 5L20 6' fill='none' stroke='%231E1B2E' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/80% no-repeat
+}
+.faq summary:hover{color:var(--blue)}
+.faq .answer{padding:0 .2rem 1.2rem calc(28px + 1rem + .2rem);max-width:66ch}
+.faq .answer p:last-child{margin-bottom:0}
+.faq details[open] .answer{animation:drop .35s ease}
+@keyframes drop{from{opacity:0;transform:translateY(-6px)}}
+
+/* ─────────────────────────────  FINAL · YOUR MOVE  ───────────────────────────── */
+.final{text-align:center;padding:clamp(5rem,10vw,9rem) 0 clamp(4rem,8vw,7rem);overflow:hidden}
+.final .big{font-family:var(--f-display);font-weight:900;text-transform:uppercase;font-size:clamp(4.2rem,15vw,13rem);line-height:.8;letter-spacing:-.01em}
+.final .big .serif{text-transform:none;color:var(--red);font-size:.9em}
+.final p.invite{max-width:52ch;margin:1.6rem auto 2rem;font-size:clamp(1.1rem,1rem + .5vw,1.45rem)}
+.final .actions{display:flex;flex-wrap:wrap;gap:1.1rem;justify-content:center;align-items:center}
+.open-door{
+  margin:clamp(3rem,6vw,5rem) auto 0;max-width:760px;text-align:left;display:grid;grid-template-columns:auto 1fr;gap:1.4rem;align-items:center;
+  background:var(--chalk);border:3px solid var(--ink);border-radius:var(--radius);padding:1.4rem 1.6rem;box-shadow:var(--shadow);transform:rotate(.8deg)
+}
+.open-door svg{width:84px;height:84px}
+.open-door h3{font-family:var(--f-display);font-weight:900;text-transform:uppercase;font-size:clamp(1.5rem,1.2rem + 1vw,2.1rem);margin-bottom:.35rem}
+.open-door p{margin:0}
+.open-door a{font-weight:700;text-decoration-color:var(--red);text-decoration-thickness:2px}
+@media (max-width:520px){ .open-door{grid-template-columns:1fr} }
+
+/* ─────────────────────────────  FOOTER  ───────────────────────────── */
+footer{border-top:3px solid var(--ink);background:var(--ink);color:var(--maple);padding:2.2rem 0 6rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:1rem 2rem;justify-content:space-between;align-items:center}
+footer .sig{font-family:var(--f-hand);font-size:1rem}
+footer .meter{font-family:var(--f-hand);font-size:.95rem;color:var(--yellow)}
+footer a{color:var(--pink)}
+.ecg-foot{width:100%;height:40px;margin-bottom:1.2rem}
+.ecg-foot path{fill:none;stroke:var(--red);stroke-width:3;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 3s linear infinite}
+
+/* ─────────────────────────────  FLOATING RSVP  ───────────────────────────── */
+.float-rsvp{
+  position:fixed;right:clamp(.8rem,2vw,1.6rem);bottom:clamp(.8rem,2vw,1.6rem);z-index:60;width:118px;height:118px;
+  display:grid;place-items:center;text-decoration:none;color:var(--ink);
+  transform:scale(0) rotate(-90deg);transition:transform .45s cubic-bezier(.3,1.5,.5,1)
+}
+.float-rsvp.show{transform:scale(1) rotate(0)}
+.float-rsvp .ring{position:absolute;inset:0;animation:spin 14s linear infinite}
+.float-rsvp .ring text{font-family:var(--f-display);font-weight:900;font-size:15.5px;letter-spacing:2.5px;fill:var(--ink)}
+.float-rsvp .core{
+  width:70px;height:70px;border-radius:50%;background:var(--red);color:var(--chalk);border:3px solid var(--ink);
+  display:grid;place-items:center;font-family:var(--f-display);font-weight:900;font-size:1.35rem;box-shadow:3px 3px 0 var(--ink);
+  transition:transform .2s
+}
+.float-rsvp:hover .core{transform:scale(1.08) rotate(-6deg)}
+.float-rsvp .disc{position:absolute;inset:6px;border-radius:50%;background:var(--yellow);border:3px solid var(--ink);z-index:-1}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (max-width:520px){ .float-rsvp{width:96px;height:96px} .float-rsvp .core{width:56px;height:56px;font-size:1.1rem} }
+
+/* toast */
+.toast{
+  position:fixed;left:50%;bottom:1.4rem;translate:-50% 0;z-index:80;max-width:min(92vw,460px);
+  background:var(--ink);color:var(--chalk);border:3px solid var(--yellow);border-radius:14px;padding:.9rem 1.2rem;
+  font-family:var(--f-hand);font-size:1rem;box-shadow:6px 6px 0 var(--red);
+  opacity:0;transform:translateY(20px);pointer-events:none;transition:opacity .3s, transform .3s
+}
+.toast.show{opacity:1;transform:none;pointer-events:auto}
+.toast a{color:var(--yellow);font-weight:700}
+
+/* ─────────────────────────────  CALM MODE / REDUCED MOTION  ───────────────────────────── */
+html.calm *, html.calm *::before, html.calm *::after{animation:none!important;transition:none!important}
+html.calm .court .draw{stroke-dashoffset:0}
+html.calm .ecg-foot path{stroke-dashoffset:0}
+html.calm .lung .orb{transform:scale(1)}
+html.calm .lung .w-out{opacity:0}
+html.calm.js .reveal{opacity:1;transform:rotate(var(--rot,0deg))}
+html.calm .float-rsvp.show{transform:none}
+html.calm{scroll-behavior:auto}
+@media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} }
+</style>
+</head>
+
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ═════════════ NAV ═════════════ -->
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="HACKOUT home">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="#F5B82E" stroke="#1E1B2E" stroke-width="5"/><path d="M8 34h12l5-12 7 22 6-16 4 6h14" fill="none" stroke="#E8452C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      HACKOUT
+    </a>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#build">What to build</a></li>
+        <li><a href="#gear">Rewards</a></li>
+        <li><a href="#community">Community</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <button class="motion-toggle" type="button" aria-pressed="false" id="motionToggle">
+      <span aria-hidden="true" class="ico">⏸</span><span class="label">Cool down</span><span class="sr-only"> (pause animations)</span>
+    </button>
+    <a class="btn btn--rsvp" data-rsvp href="#rsvp-missing">RSVP</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ═════════════ HERO ═════════════ -->
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <svg class="court" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <line class="draw" pathLength="1" x1="720" y1="-20" x2="720" y2="920" stroke="#E8452C" style="animation-delay:.1s"/>
+    <circle class="draw" pathLength="1" cx="720" cy="450" r="170" stroke="#E8452C" style="animation-delay:.3s"/>
+    <circle class="draw" pathLength="1" cx="720" cy="450" r="62" stroke="#F49AC1" style="animation-delay:.6s"/>
+    <path class="draw" pathLength="1" d="M-10 120 H120 A360 360 0 0 1 120 780 H-10" stroke="#2C4BDB" style="animation-delay:.5s"/>
+    <path class="draw" pathLength="1" d="M1450 120 H1320 A360 360 0 0 0 1320 780 H1450" stroke="#2C4BDB" style="animation-delay:.7s"/>
+    <rect class="draw" pathLength="1" x="-10" y="330" width="300" height="240" stroke="#1F9D6B" style="animation-delay:.9s"/>
+    <rect class="draw" pathLength="1" x="1150" y="330" width="300" height="240" stroke="#1F9D6B" style="animation-delay:1.1s"/>
+    <path class="draw" pathLength="1" d="M290 330 A120 120 0 0 1 290 570" stroke="#F5B82E" style="animation-delay:1.2s"/>
+    <path class="draw" pathLength="1" d="M1150 330 A120 120 0 0 0 1150 570" stroke="#F5B82E" style="animation-delay:1.3s"/>
+    <path class="draw" pathLength="1" d="M40 40 H1400 V860 H40 Z" stroke="#1E1B2E" style="animation-delay:0s;opacity:.35"/>
+  </svg>
+
+  <div class="wrap">
+    <p class="eyebrow"><span class="dot">YSWS</span> a Hack Club “You Ship, We Ship” · health · fitness · sports · movement</p>
+
+    <h1 class="title" id="hero-title">
+      <span class="sr-only">HACKOUT</span>
+      <span aria-hidden="true" style="display:contents">
+        <span class="l">H</span><span class="l">A</span><span class="l">C</span><span class="l">K</span><span class="l">O</span><span class="l">U</span><span class="l">T</span>
+      </span>
+    </h1>
+
+    <div class="hero-grid">
+      <div>
+        <p class="lede">
+          Build <span class="serif">anything</span> that gets a body moving, a heart pumping, or a mind breathing easier.
+          <mark>Ship it, and we’ll ship you real gear</mark> to go use it.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn--rsvp" data-rsvp href="#rsvp-missing">RSVP — I’m in <span class="arrow" aria-hidden="true">→</span></a>
+          <p class="coach-note" aria-hidden="true">
+            <svg viewBox="0 0 52 40"><path d="M50 30 C 36 36, 18 30, 8 14 M8 14 l1 11 M8 14 l10 3" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+            that one. it’s the whole plan.
+          </p>
+        </div>
+        <p style="margin-top:1.4rem">
+          <a class="btn btn--slack" href="https://hackclub.enterprise.slack.com/archives/C0CMYGR0AL9" target="_blank" rel="noopener" style="font-size:1.05rem;padding:.6em 1em .55em;box-shadow:3px 3px 0 var(--ink)">
+            <span aria-hidden="true">#</span> join #hackout on Slack
+            <span class="sr-only">(opens in a new tab)</span>
+          </a>
+        </p>
+      </div>
+
+      <div class="hero-side">
+        <div class="scoreboard reveal" role="img" aria-label="Scoreboard: You 1, Excuses 0. Rules: build anything about health.">
+          <div class="row"><span class="team">YOU</span><span class="digits">01</span></div>
+          <div class="row"><span class="team">EXCUSES</span><span class="digits zero">00</span></div>
+          <div class="clock">Q1 · 00:00 · rule book: “is it about health? then yes.”</div>
+        </div>
+
+        <div class="pulse reveal" style="--rot:-1deg">
+          <svg class="heart" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" stroke="#1E1B2E" stroke-width="2" d="M16 28S3 20 3 11a6.5 6.5 0 0 1 13-1.5A6.5 6.5 0 0 1 29 11c0 9-13 17-13 17z"/></svg>
+          <canvas id="ecg" width="320" height="88" aria-hidden="true"></canvas>
+          <div class="bpm" aria-live="off"><span id="bpm">72</span><small>bpm</small></div>
+        </div>
+        <p class="pulse-cap">↑ this page’s pulse. scroll faster and watch it climb.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════ TAPES ═════════════ -->
+<div class="tapes" aria-hidden="true">
+  <div class="tape tape--a"><div class="track-in">
+    <span>Stretch</span><span>Sprint</span><span>Jump</span><span>Breathe</span><span>Build</span><span>Ship</span><span>Hydrate</span><span>Repeat</span>
+    <span>Stretch</span><span>Sprint</span><span>Jump</span><span>Breathe</span><span>Build</span><span>Ship</span><span>Hydrate</span><span>Repeat</span>
+  </div></div>
+  <div class="tape tape--b"><div class="track-in">
+    <span>Games</span><span>Websites</span><span>CLI tools</span><span>Hardware</span><span>Sports inventions</span><span>Anything else</span>
+    <span>Games</span><span>Websites</span><span>CLI tools</span><span>Hardware</span><span>Sports inventions</span><span>Anything else</span>
+  </div></div>
+</div>
+
+<!-- ═════════════ Q1 · HOW IT WORKS ═════════════ -->
+<section class="sec" id="how" aria-labelledby="how-title">
+  <div class="wrap">
+    <header class="sec-head">
+      <span class="quarter" aria-hidden="true">Q1</span>
+      <p class="kicker">the play, drawn up by coach</p>
+      <h2 id="how-title">How it <span class="serif">works</span></h2>
+    </header>
+
+    <div class="board reveal">
+      <p class="board-title">Four moves. <u>No burpees required.</u></p>
+      <div class="plays-wrap">
+      <svg class="play-path" viewBox="0 0 1000 420" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M70 40 C 160 10, 200 230, 320 200 S 480 30, 560 70 S 720 300, 830 250"/>
+      </svg>
+      <ol class="plays">
+        <li class="play">
+          <div class="mark" aria-hidden="true"><span>O</span></div>
+          <h3>1 · Huddle up</h3>
+          <p>Hit <a data-rsvp href="#rsvp-missing">RSVP</a> and join <a href="https://hackclub.enterprise.slack.com/archives/C0CMYGR0AL9" target="_blank" rel="noopener">#hackout</a> on the Hack Club Slack. Say hi. Tell us what you’re dreaming up.</p>
+          <span class="scribble">↳ teammates live here</span>
+        </li>
+        <li class="play">
+          <div class="mark" aria-hidden="true"><span>X</span></div>
+          <h3>2 · Build something that moves</h3>
+          <p>A game, a website, a CLI, a gadget, a sports invention, anything. If it’s about health, fitness, sport or movement, it counts.</p>
+          <span class="scribble">↳ weird is welcome</span>
+        </li>
+        <li class="play">
+          <div class="mark" aria-hidden="true"><span>O</span></div>
+          <h3>3 · Ship it</h3>
+          <p>Make it real. Put it out where people can try it, share the code, and show us how it works with a short demo.</p>
+          <span class="scribble">↳ done &gt; perfect</span>
+        </li>
+        <li class="play">
+          <div class="mark" aria-hidden="true"><span>★</span></div>
+          <h3>4 · We ship you gear</h3>
+          <p>Real equipment shows up at your door. Then you go outside and use the thing you earned by sitting inside. Poetic.</p>
+          <span class="scribble">↳ that’s the YSWS deal</span>
+        </li>
+      </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════ Q2 · WHAT TO BUILD ═════════════ -->
+<section class="sec" id="build" aria-labelledby="build-title" style="padding-top:clamp(2rem,4vw,3rem)">
+  <div class="wrap">
+    <header class="sec-head">
+      <span class="quarter" aria-hidden="true">Q2</span>
+      <p class="kicker">pick your lane (or run in all six)</p>
+      <h2 id="build-title">What you can <span class="serif">build</span></h2>
+    </header>
+    <p class="sec-intro">“Health” is huge. It’s lungs and legs, but it’s also sleep, water, focus, calm, food, posture, and feeling at home in your body. Any of it is fair game. Here are some lanes to start in:</p>
+
+    <ol class="track reveal">
+      <li class="lane">
+        <span class="lane-no" aria-hidden="true">1</span>
+        <div><h3>Games</h3>
+          <p>Games you play with your body, or games that sneak a little movement into your day.</p>
+          <ul class="chips"><li>webcam dance-off</li><li>squat-to-jump platformer</li><li>step-count RPG</li></ul></div>
+        <span class="runner" aria-hidden="true"></span>
+      </li>
+      <li class="lane">
+        <span class="lane-no" aria-hidden="true">2</span>
+        <div><h3>Websites &amp; apps</h3>
+          <p>Trackers, planners, coaches, and tools you’d actually keep using after day three.</p>
+          <ul class="chips"><li>team training planner</li><li>water streaks with friends</li><li>accessible workout builder</li></ul></div>
+        <span class="runner" aria-hidden="true"></span>
+      </li>
+      <li class="lane">
+        <span class="lane-no" aria-hidden="true">3</span>
+        <div><h3>CLI tools</h3>
+          <p>Wellbeing for people who live in the terminal. Yes, you.</p>
+          <ul class="chips"><li><code>breathe --box</code></li><li>stretch reminders on commit</li><li>posture nag daemon</li></ul></div>
+        <span class="runner" aria-hidden="true"></span>
+      </li>
+      <li class="lane">
+        <span class="lane-no" aria-hidden="true">4</span>
+        <div><h3>Hardware</h3>
+          <p>Sensors, wearables, buzzers, and boards. Solder something that makes people move.</p>
+          <ul class="chips"><li>jump-rope counter</li><li>reaction-time light pad</li><li>smart grip trainer</li></ul></div>
+        <span class="runner" aria-hidden="true"></span>
+      </li>
+      <li class="lane">
+        <span class="lane-no" aria-hidden="true">5</span>
+        <div><h3>Sports inventions</h3>
+          <p>New gear, new drills, new games. Fix a tiny annoyance from practice.</p>
+          <ul class="chips"><li>free-throw stat tracker</li><li>DIY agility ladder app</li><li>a brand-new playground sport</li></ul></div>
+        <span class="runner" aria-hidden="true"></span>
+      </li>
+      <li class="lane">
+        <span class="lane-no" aria-hidden="true">6</span>
+        <div><h3>Wildcard</h3>
+          <p>Sleep, mood, nutrition, accessibility, mental health. If it helps a human feel better, it belongs here.</p>
+          <ul class="chips"><li>sleep garden</li><li>meal-prep randomizer</li><li>adaptive-sport tools</li></ul></div>
+        <span class="runner" aria-hidden="true"></span>
+      </li>
+    </ol>
+
+    <div class="spinner reveal" style="--rot:-.6deg">
+      <div>
+        <h3>Stuck at the starting line?</h3>
+        <p class="hint">Blow the whistle for a (very) random idea. Mix, mutate, and steal freely.</p>
+      </div>
+      <button class="btn" type="button" id="ideaBtn">
+        <svg class="whistle" viewBox="0 0 32 32" aria-hidden="true"><path d="M13 9h16v8h-7.3A9 9 0 1 1 13 9z" fill="#FFF8EC" stroke="#1E1B2E" stroke-width="2.5" stroke-linejoin="round"/><circle cx="13" cy="18" r="3.2" fill="#E8452C"/><path d="M8 9l-2-5" stroke="#1E1B2E" stroke-width="2.5" stroke-linecap="round"/></svg>
+        Blow the whistle
+      </button>
+      <p class="idea-card" id="idea" aria-live="polite"><b>a rhythm game</b> <i>that turns your squats into jump inputs</i> <span class="for">for people who hate gyms.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════ HALFTIME ═════════════ -->
+<section class="halftime" aria-labelledby="half-title">
+  <div class="wrap">
+    <div>
+      <p class="kicker">halftime</p>
+      <h2 id="half-title">Before you scroll on, take one slow breath.</h2>
+      <p>Health isn’t only reps and records. It’s also sleep, water, friends, a walk without your phone, and a body that feels like home. That’s why HACKOUT has room for the athlete, the couch philosopher, and everyone in between. Build for the version of you that needs it most.</p>
+    </div>
+    <div class="lung" aria-hidden="true">
+      <div class="ring"></div><div class="ring"></div>
+      <div class="orb"><div class="words"><span class="w-in">breathe in…</span><span class="w-out">…and out</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════ Q3 · REWARDS ═════════════ -->
+<section class="sec" id="gear" aria-labelledby="gear-title">
+  <div class="wrap">
+    <header class="sec-head">
+      <span class="quarter" aria-hidden="true">Q3</span>
+      <p class="kicker">the equipment room (go on, tap something)</p>
+      <h2 id="gear-title">Rewards you can <span class="serif">sweat in</span></h2>
+    </header>
+    <p class="sec-intro">No stickers-only situation. Ship a project and we send real gear: gym accessories, sports equipment, and fitness stuff you’ll actually use. A taste of what’s hanging in the equipment room:</p>
+
+    <div class="pegboard reveal">
+      <ul class="gear">
+        <li><span class="peg" aria-hidden="true"></span><figure>
+          <svg viewBox="0 0 140 200" aria-hidden="true">
+            <path d="M70 0V14M70 14L46 24M70 14L94 24" stroke="#1E1B2E" stroke-width="3" fill="none"/>
+            <path d="M46 56C6 128 30 192 70 192S134 128 94 56" fill="none" stroke="#1E1B2E" stroke-width="10"/>
+            <path d="M46 56C6 128 30 192 70 192S134 128 94 56" fill="none" stroke="#E8452C" stroke-width="5"/>
+            <rect x="37" y="20" width="18" height="42" rx="9" fill="#F5B82E" stroke="#1E1B2E" stroke-width="3"/>
+            <rect x="85" y="20" width="18" height="42" rx="9" fill="#F5B82E" stroke="#1E1B2E" stroke-width="3"/>
+          </svg><figcaption>jump ropes</figcaption></figure></li>
+
+        <li><span class="peg" aria-hidden="true"></span><figure>
+          <svg viewBox="0 0 140 200" aria-hidden="true">
+            <path d="M70 0V24" stroke="#1E1B2E" stroke-width="3"/>
+            <rect x="63" y="58" width="14" height="88" rx="4" fill="#CFC9BD" stroke="#1E1B2E" stroke-width="3"/>
+            <rect x="38" y="24" width="64" height="24" rx="7" fill="#2C4BDB" stroke="#1E1B2E" stroke-width="3"/>
+            <rect x="46" y="46" width="48" height="14" rx="4" fill="#2C4BDB" stroke="#1E1B2E" stroke-width="3"/>
+            <rect x="46" y="144" width="48" height="14" rx="4" fill="#2C4BDB" stroke="#1E1B2E" stroke-width="3"/>
+            <rect x="38" y="156" width="64" height="24" rx="7" fill="#2C4BDB" stroke="#1E1B2E" stroke-width="3"/>
+            <path d="M48 32h20" stroke="#FFF8EC" stroke-width="3" opacity=".6"/>
+          </svg><figcaption>dumbbells</figcaption></figure></li>
+
+        <li><span class="peg" aria-hidden="true"></span><figure>
+          <svg viewBox="0 0 140 200" aria-hidden="true">
+            <path d="M70 0V20M70 20L26 84M70 20L114 84M70 20L50 62M70 20L90 62" stroke="#1E1B2E" stroke-width="2" stroke-dasharray="4 4" fill="none"/>
+            <circle cx="70" cy="122" r="54" fill="#EC7A2F" stroke="#1E1B2E" stroke-width="3.5"/>
+            <path d="M16 122H124M70 68V176M32 84C56 106 56 138 32 160M108 84C84 106 84 138 108 160" fill="none" stroke="#1E1B2E" stroke-width="3"/>
+          </svg><figcaption>balls for every sport</figcaption></figure></li>
+
+        <li><span class="peg" aria-hidden="true"></span><figure>
+          <svg viewBox="0 0 140 200" aria-hidden="true">
+            <path d="M70 0V14" stroke="#1E1B2E" stroke-width="3"/>
+            <circle cx="70" cy="20" r="7" fill="none" stroke="#1E1B2E" stroke-width="3"/>
+            <rect x="56" y="27" width="28" height="20" rx="5" fill="#F49AC1" stroke="#1E1B2E" stroke-width="3"/>
+            <path d="M52 47H88L96 64V180A12 12 0 0 1 84 192H56A12 12 0 0 1 44 180V64Z" fill="#9FD3E8" stroke="#1E1B2E" stroke-width="3"/>
+            <rect x="44" y="104" width="52" height="40" fill="#FFF8EC" stroke="#1E1B2E" stroke-width="3"/>
+            <path d="M48 124h12l4-11 7 22 5-11h16" fill="none" stroke="#E8452C" stroke-width="3"/>
+            <path d="M54 70v24" stroke="#FFF8EC" stroke-width="4" opacity=".7"/>
+          </svg><figcaption>water bottles</figcaption></figure></li>
+
+        <li><span class="peg" aria-hidden="true"></span><figure>
+          <svg viewBox="0 0 140 200" aria-hidden="true">
+            <path d="M70 0V16" stroke="#1E1B2E" stroke-width="3"/>
+            <ellipse cx="70" cy="104" rx="28" ry="86" fill="none" stroke="#1E1B2E" stroke-width="17"/>
+            <ellipse cx="70" cy="104" rx="28" ry="86" fill="none" stroke="#1F9D6B" stroke-width="11"/>
+            <ellipse cx="70" cy="104" rx="46" ry="70" fill="none" stroke="#1E1B2E" stroke-width="13" transform="rotate(14 70 104)"/>
+            <ellipse cx="70" cy="104" rx="46" ry="70" fill="none" stroke="#F5B82E" stroke-width="7" transform="rotate(14 70 104)"/>
+          </svg><figcaption>resistance bands</figcaption></figure></li>
+
+        <li><span class="peg" aria-hidden="true"></span><figure>
+          <svg viewBox="0 0 140 200" aria-hidden="true">
+            <path d="M70 0V12M70 12L42 46M70 12L98 46" stroke="#1E1B2E" stroke-width="3" fill="none"/>
+            <rect x="40" y="38" width="60" height="148" rx="12" fill="#8E7CF0" stroke="#1E1B2E" stroke-width="3"/>
+            <ellipse cx="70" cy="40" rx="30" ry="9" fill="#B6A9FF" stroke="#1E1B2E" stroke-width="3"/>
+            <path d="M70 40c4-2 8 0 6 3s-12 2-12-3 10-7 18-3" fill="none" stroke="#1E1B2E" stroke-width="2"/>
+            <rect x="37" y="66" width="66" height="12" rx="3" fill="#1E1B2E"/>
+            <rect x="37" y="146" width="66" height="12" rx="3" fill="#1E1B2E"/>
+          </svg><figcaption>yoga mats</figcaption></figure></li>
+
+        <li><span class="peg" aria-hidden="true"></span><figure>
+          <svg viewBox="0 0 140 200" aria-hidden="true">
+            <path d="M70 0V40" stroke="#1E1B2E" stroke-width="3"/>
+            <circle cx="70" cy="96" r="50" fill="none" stroke="#1E1B2E" stroke-width="32"/>
+            <circle cx="70" cy="96" r="50" fill="none" stroke="#F49AC1" stroke-width="25"/>
+            <circle cx="70" cy="96" r="50" fill="none" stroke="#E8452C" stroke-width="6"/>
+          </svg><figcaption>sweatbands</figcaption></figure></li>
+
+        <li><span class="peg" aria-hidden="true"></span><figure>
+          <svg viewBox="0 0 140 200" aria-hidden="true">
+            <path d="M70 0V28" stroke="#1E1B2E" stroke-width="3"/>
+            <rect x="61" y="28" width="18" height="16" rx="4" fill="#E8452C" stroke="#1E1B2E" stroke-width="3"/>
+            <path d="M106 56l10-10" stroke="#1E1B2E" stroke-width="6"/>
+            <circle cx="70" cy="104" r="58" fill="#FFF8EC" stroke="#1E1B2E" stroke-width="4"/>
+            <circle cx="70" cy="104" r="47" fill="none" stroke="#1E1B2E" stroke-width="2" stroke-dasharray="1.5 10.8"/>
+            <path class="stopwatch-hand" d="M70 104V62" stroke="#E8452C" stroke-width="4"/>
+            <circle cx="70" cy="104" r="5" fill="#1E1B2E"/>
+          </svg><figcaption>stopwatches &amp; more</figcaption></figure></li>
+      </ul>
+    </div>
+
+    <div class="gear-note">
+      <div class="receipt reveal" style="--rot:-.8deg">
+        <h3>The fine print, in large print</h3>
+        <ul>
+          <li>Rewards are real, physical things shipped to you.</li>
+          <li>Think gym accessories, sports equipment, and fitness gear.</li>
+          <li>The exact reward list and how you earn each item get announced in <a href="https://hackclub.enterprise.slack.com/archives/C0CMYGR0AL9" target="_blank" rel="noopener">#hackout</a>. Join so you hear first.</li>
+        </ul>
+      </div>
+      <div class="stamp reveal" style="--rot:-9deg" aria-hidden="true">Shipped<small>to your door</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════ OT · COMMUNITY ═════════════ -->
+<section class="sec locker" id="community" aria-labelledby="comm-title">
+  <div class="wrap">
+    <header class="sec-head">
+      <span class="quarter" aria-hidden="true">OT</span>
+      <p class="kicker">the locker room</p>
+      <h2 id="comm-title">Nobody trains <span class="serif">alone</span></h2>
+    </header>
+
+    <div class="locker-grid">
+      <div class="channel reveal" style="--rot:-1deg">
+        <div class="hash"><span>#</span>hackout</div>
+        <p>This is where HACKOUT lives: ideas, progress pics, cheering, debugging at 1 a.m., and the occasional “guys I built a robot that judges my push-ups.” Come hang out with other teens building for bodies and brains.</p>
+        <a class="btn" href="https://hackclub.enterprise.slack.com/archives/C0CMYGR0AL9" target="_blank" rel="noopener">Join #hackout <span aria-hidden="true">↗</span><span class="sr-only">(opens Slack in a new tab)</span></a>
+      </div>
+
+      <ul class="notes">
+        <li class="note reveal"><strong>① RSVP</strong>Tell us you’re in. It’s how we know how much gear to stock. <a data-rsvp href="#rsvp-missing">RSVP here →</a></li>
+        <li class="note reveal"><strong>② Join the channel</strong>Pop into <a href="https://hackclub.enterprise.slack.com/archives/C0CMYGR0AL9" target="_blank" rel="noopener">#hackout</a> and drop a hello and your idea, even if it’s half-baked.</li>
+        <li class="note reveal"><strong>③ Upvote the project</strong>Every upvote helps HACKOUT get the green light and grow. It takes one tap and makes a big difference.</li>
+        <li class="note reveal"><strong>④ Talk to us</strong>Questions, ideas, complaints, compliments: post them in the thread or slide into our DMs. We read everything.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════ TIMEOUT · FAQ ═════════════ -->
+<section class="sec" id="faq" aria-labelledby="faq-title">
+  <div class="wrap">
+    <header class="sec-head">
+      <span class="quarter" aria-hidden="true">T/O</span>
+      <p class="kicker">timeout! questions from the bench</p>
+      <h2 id="faq-title">Frequently asked <span class="serif">questions</span></h2>
+    </header>
+
+    <div class="clipboard reveal">
+      <div class="sheet faq">
+        <details>
+          <summary>What is a YSWS?</summary>
+          <div class="answer"><p>“You Ship, We Ship.” It’s a Hack Club format: you build and ship a real project, and we ship you something real in return. For HACKOUT, that something is health, fitness, and sports gear.</p></div>
+        </details>
+        <details>
+          <summary>Who can join?</summary>
+          <div class="answer"><p>HACKOUT is a Hack Club program, and Hack Club is for teenagers. If you’re not sure whether you’re eligible, ask in <a href="https://hackclub.enterprise.slack.com/archives/C0CMYGR0AL9" target="_blank" rel="noopener">#hackout</a> and we’ll tell you straight.</p></div>
+        </details>
+        <details>
+          <summary>Do I need to be sporty or fit?</summary>
+          <div class="answer"><p>Not even a little. You don’t need to run a mile; you need to be curious about bodies, brains, or games. Some of the best projects come from people who <em>hate</em> traditional exercise and want to make it less awful.</p></div>
+        </details>
+        <details>
+          <summary>What exactly counts as “health”?</summary>
+          <div class="answer"><p>Fitness, sports, movement, sleep, nutrition, hydration, posture, mental health, accessibility, recovery, and anything else that helps a person feel better in their body or mind. If you can explain the connection in one sentence, you’re probably good.</p></div>
+        </details>
+        <details>
+          <summary>What can I build it with?</summary>
+          <div class="answer"><p>Anything: any language, framework, engine, or microcontroller. Games, websites, mobile apps, CLI tools, bots, hardware, physical inventions. Pick the tool you’re excited about.</p></div>
+        </details>
+        <details>
+          <summary>I’ve never shipped a project before. Can I still join?</summary>
+          <div class="answer"><p>Yes! Beginners are very welcome. Start small, ask questions in the channel, and ship something you’re proud of. A tiny finished project beats a giant unfinished one.</p></div>
+        </details>
+        <details>
+          <summary>Does it cost anything?</summary>
+          <div class="answer"><p>No. You bring the effort; we bring the gear.</p></div>
+        </details>
+        <details>
+          <summary>What rewards will I get, and when’s the deadline?</summary>
+          <div class="answer"><p>The full reward list, how you earn each item, and all the dates are announced in <a href="https://hackclub.enterprise.slack.com/archives/C0CMYGR0AL9" target="_blank" rel="noopener">#hackout</a>. RSVP and join the channel so you don’t miss anything.</p></div>
+        </details>
+        <details>
+          <summary>Can my project give health advice?</summary>
+          <div class="answer"><p>Build with care. Your project can encourage, track, teach, and motivate, but it shouldn’t pretend to be a doctor. If it touches on medical stuff, nudge people toward real professionals. Being kind to your users is part of building for health.</p></div>
+        </details>
+        <details>
+          <summary>My question isn’t here.</summary>
+          <div class="answer"><p>Good, we love new questions. Ask in the <a href="https://hackclub.enterprise.slack.com/archives/C0CMYGR0AL9" target="_blank" rel="noopener">#hackout thread</a> or DM us on Slack. There’s no such thing as a dumb question in the locker room.</p></div>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════ FINAL · YOUR MOVE ═════════════ -->
+<section class="final" id="rsvp" aria-labelledby="final-title">
+  <div class="wrap">
+    <h2 class="big reveal" id="final-title">Your <span class="serif">move.</span></h2>
+    <p class="invite">The whistle’s blown. Build the thing you wish existed for your body, your team, your little sibling, or your 3 a.m. self, and we’ll send you gear to go live a little.</p>
+    <div class="actions">
+      <a class="btn btn--rsvp" data-rsvp href="#rsvp-missing">RSVP for HACKOUT <span class="arrow" aria-hidden="true">→</span></a>
+      <a class="btn btn--ghost" href="https://hackclub.enterprise.slack.com/archives/C0CMYGR0AL9" target="_blank" rel="noopener"># join #hackout<span class="sr-only"> (opens in a new tab)</span></a>
+    </div>
+
+    <aside class="open-door reveal" style="--rot:.8deg" aria-labelledby="door-title">
+      <svg viewBox="0 0 84 84" aria-hidden="true">
+        <rect x="14" y="6" width="56" height="74" rx="4" fill="#F5B82E" stroke="#1E1B2E" stroke-width="3.5"/>
+        <path d="M14 6 L46 14 V84 L14 80Z" fill="#E8452C" stroke="#1E1B2E" stroke-width="3.5" stroke-linejoin="round"/>
+        <circle cx="40" cy="46" r="3" fill="#1E1B2E"/>
+        <path d="M56 30c4-6 10-6 12 0" fill="none" stroke="#1E1B2E" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <div>
+        <h3 id="door-title">The coach’s door is always open</h3>
+        <p>Got a question, a wild idea, or feedback that stings a little? We genuinely want it all. Drop it in the <a href="https://hackclub.enterprise.slack.com/archives/C0CMYGR0AL9" target="_blank" rel="noopener">#hackout thread</a> or send us a DM. Every message makes HACKOUT better.</p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <svg class="ecg-foot" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true">
+      <path pathLength="1" d="M0 22H300l12-14 14 28 10-20 8 6H600l10-18 16 32 12-22 8 8H900l12-14 14 28 10-20 8 6H1200"/>
+    </svg>
+  </div>
+  <div class="wrap">
+    <p class="sig">HACKOUT · a Hack Club YSWS · made by humans who’d rather code a jump-rope counter than do burpees ♥</p>
+    <p class="meter" id="meter" aria-live="off">You’ve scrolled 0.0 m. Drink some water.</p>
+  </div>
+</footer>
+
+<a class="float-rsvp" data-rsvp href="#rsvp-missing" id="floatRsvp" aria-label="RSVP for HACKOUT">
+  <span class="disc" aria-hidden="true"></span>
+  <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+    <defs><path id="circ" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs>
+    <text><textPath href="#circ">RSVP · I’M IN · RSVP · I’M IN · </textPath></text>
+  </svg>
+  <span class="core" aria-hidden="true">GO!</span>
+</a>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  const $ = (s, c = document) => c.querySelector(s);
+  const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+  const root = document.documentElement;
+  const SLACK = window.SLACK_URL;
+
+  /* ── RSVP wiring ───────────────────────────────── */
+  const rsvp = (window.RSVP_URL || "").trim();
+  const rsvpReady = /^https?:\/\//i.test(rsvp) && !rsvp.includes("PASTE_YOUR_RSVP_URL_HERE");
+  const toast = $("#toast");
+  let toastTimer;
+  const showToast = (html) => {
+    toast.innerHTML = html;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove("show"), 5200);
+  };
+  $$("[data-rsvp]").forEach(a => {
+    if (rsvpReady) {
+      a.href = rsvp; a.target = "_blank"; a.rel = "noopener";
+    } else {
+      a.addEventListener("click", e => {
+        e.preventDefault();
+        showToast(`RSVP opens very soon! Meanwhile, warm up in <a href="${SLACK}" target="_blank" rel="noopener">#hackout</a> 💪`);
+      });
+    }
+  });
+
+  /* ── Motion: honour reduced-motion + manual toggle ── */
+  const toggle = $("#motionToggle");
+  const mq = matchMedia("(prefers-reduced-motion: reduce)");
+  const stored = localStorage.getItem("hackout-calm");
+  const setCalm = (on, save) => {
+    root.classList.toggle("calm", on);
+    toggle.setAttribute("aria-pressed", String(on));
+    $(".ico", toggle).textContent = on ? "▶" : "⏸";
+    $(".label", toggle).textContent = on ? "Warm up" : "Cool down";
+    if (save) localStorage.setItem("hackout-calm", on ? "1" : "0");
+  };
+  setCalm(stored === null ? mq.matches : stored === "1", false);
+  toggle.addEventListener("click", () => setCalm(!root.classList.contains("calm"), true));
+  const calm = () => root.classList.contains("calm");
+
+  /* ── Letters: tap for a rep ── */
+  $$(".title .l").forEach(l => {
+    l.addEventListener("click", () => {
+      if (calm()) return;
+      l.classList.remove("pop"); void l.offsetWidth; l.classList.add("pop");
+      l.addEventListener("animationend", () => l.classList.remove("pop"), { once: true });
+    });
+  });
+
+  /* ── Reveal on scroll ── */
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(entries => entries.forEach(en => {
+      if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+    }), { threshold: .12, rootMargin: "0px 0px -40px 0px" });
+    $$(".reveal").forEach((el, i) => { el.style.transitionDelay = (i % 4) * 70 + "ms"; io.observe(el); });
+  } else $$(".reveal").forEach(el => el.classList.add("in"));
+
+  /* ── Pegboard: tap to swing ── */
+  $$(".gear figure").forEach(f => f.addEventListener("click", () => {
+    f.classList.remove("swing"); void f.offsetWidth; f.classList.add("swing");
+  }));
+
+  /* ── Idea whistle ── */
+  const formats = ["a rhythm game","a browser extension","a CLI tool","a tiny wearable","a Slack bot","a pixel-art platformer","a website","a smart water bottle","a mobile app","a big physical button box","a multiplayer web game","a Raspberry Pi gadget","a VS Code extension","an e-ink desk buddy"];
+  const actions = ["that turns your squats into jump inputs","that reminds you to stretch after 50 minutes of coding","that scores your keepy-uppies through a webcam","that turns drinking water into a streak with friends","that maps your neighbourhood walk into a dungeon","that runs a box-breathing session","that counts skipping-rope jumps with an accelerometer","that builds a warm-up for whatever sport you play next","that times sprint intervals with funny sound effects","that grows a garden while you sleep well","that tracks free-throw accuracy by sound","that turns good posture into a balancing game","that makes stair-climbing a leaderboard","that invents a brand-new playground sport","that lets you race a ghost of yesterday's run"];
+  const people = ["for people who hate gyms.","for your whole team.","for your grandma.","for your little sibling.","for 3 a.m. you.","for your PE class.","for wheelchair basketball players.","for your friend group chat.","for people who sit all day.","for absolutely nobody but you."];
+  const pick = a => a[Math.floor(Math.random() * a.length)];
+  const idea = $("#idea");
+  $("#ideaBtn").addEventListener("click", () => {
+    idea.innerHTML = `<b>${pick(formats)}</b> <i>${pick(actions)}</i> <span class="for">${pick(people)}</span>`;
+    if (!calm()) { idea.classList.remove("flip"); void idea.offsetWidth; idea.classList.add("flip"); }
+  });
+
+  /* ── Floating RSVP: appears once the hero is gone ── */
+  const fr = $("#floatRsvp");
+  const hero = $(".hero");
+  const final = $("#rsvp");
+  let heroGone = false, finalIn = false;
+  const updateFloat = () => fr.classList.toggle("show", heroGone && !finalIn);
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([e]) => { heroGone = !e.isIntersecting; updateFloat(); }, { threshold: 0 }).observe(hero);
+    new IntersectionObserver(([e]) => { finalIn = e.isIntersecting; updateFloat(); }, { threshold: .25 }).observe(final);
+  }
+
+  /* ── Page pulse (ECG driven by scroll speed) + distance meter ── */
+  const cv = $("#ecg"), ctx = cv.getContext("2d");
+  const bpmEl = $("#bpm"), heart = $(".pulse .heart"), meter = $("#meter");
+  const W = cv.width, H = cv.height, STEP = 2.5, N = Math.ceil(W / STEP) + 1;
+  const pts = new Array(N).fill(0);
+  let bpm = 72, target = 72, sinceBeat = 0, lastT = performance.now();
+  let lastY = scrollY, lastScrollT = performance.now(), travelled = 0, shownBpm = 72, lastBeatVar = 0;
+
+  const shape = (s) => {        // s = seconds since beat start
+    const u = s / .55;
+    if (u > 1) return 0;
+    if (u < .14) return Math.sin(u / .14 * Math.PI) * .12;
+    if (u < .2) return 0;
+    if (u < .25) return -(u - .2) / .05 * .18;
+    if (u < .31) return -.18 + (u - .25) / .06 * 1.18;
+    if (u < .37) return 1 - (u - .31) / .06 * 1.4;
+    if (u < .42) return -.4 + (u - .37) / .05 * .4;
+    if (u > .55 && u < .85) return Math.sin((u - .55) / .3 * Math.PI) * .24;
+    return 0;
+  };
+  const draw = () => {
+    ctx.clearRect(0, 0, W, H);
+    ctx.lineWidth = 4; ctx.lineJoin = ctx.lineCap = "round"; ctx.strokeStyle = "#E8452C";
+    ctx.beginPath();
+    pts.forEach((v, i) => { const x = i * STEP, y = H * .62 - v * H * .48; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
+    ctx.stroke();
+    const lx = (N - 1) * STEP, ly = H * .62 - pts[N - 1] * H * .48;
+    ctx.fillStyle = "#1E1B2E"; ctx.beginPath(); ctx.arc(lx - 4, ly, 4.5, 0, 7); ctx.fill();
+  };
+
+  addEventListener("scroll", () => {
+    const now = performance.now(), y = scrollY, dy = Math.abs(y - lastY), dt = Math.max(16, now - lastScrollT);
+    travelled += dy;
+    target = Math.min(178, Math.max(target, 70 + (dy / dt) * 55));
+    lastY = y; lastScrollT = now;
+    meter.textContent = `You’ve scrolled ${(travelled / 96 * 0.0254).toFixed(1)} m. ${travelled > 30000 ? "That’s basically cardio." : "Drink some water."}`;
+  }, { passive: true });
+
+  const loop = (t) => {
+    const dt = Math.min(.05, (t - lastT) / 1000); lastT = t;
+    target += (70 - target) * dt * .5;
+    bpm += (target - bpm) * dt * 2.2;
+    sinceBeat += dt;
+    if (sinceBeat > 60 / bpm) sinceBeat = 0;
+    // advance ~ 2 samples per frame at 60fps
+    const samples = Math.max(1, Math.round(dt * 120));
+    for (let k = 0; k < samples; k++) { pts.shift(); pts.push(shape(sinceBeat - (samples - 1 - k) / 120)); }
+    if (!calm()) draw();
+    const r = Math.round(bpm);
+    if (r !== shownBpm) { shownBpm = r; bpmEl.textContent = r; }
+    if (t - lastBeatVar > 700) { heart.style.setProperty("--beat", (60 / bpm).toFixed(2) + "s"); lastBeatVar = t; }
+    requestAnimationFrame(loop);
+  };
+  // static trace for calm mode
+  for (let i = 0; i < N; i++) pts[i] = shape(((i * STEP) / 120) % .83);
+  draw();
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
