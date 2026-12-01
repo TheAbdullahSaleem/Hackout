@@ -842,6 +842,170 @@ figcaption {
   margin-bottom: 0;
 }
 
+/* ---------- More color ---------- */
+
+.c-orange { color: var(--orange-dark); }
+.c-purple { color: var(--purple); }
+
+/* a little darker on the mint background so it stays easy to read */
+#how .c-green { color: #17875d; }
+
+/* Hack Club color stripe along the top of the page and the footer */
+body::before,
+.footer::before {
+  content: "";
+  display: block;
+  height: 6px;
+  background: linear-gradient(90deg,
+    var(--red) 0 16.66%, var(--orange) 16.66% 33.33%, var(--yellow) 33.33% 50%,
+    var(--green) 50% 66.66%, var(--blue) 66.66% 83.33%, var(--purple) 83.33% 100%);
+}
+
+.footer::before {
+  height: 4px;
+  margin: -2rem 0 1.75rem;
+}
+
+.faq details:nth-child(5n + 1) summary::before { border-left-color: var(--red); }
+.faq details:nth-child(5n + 2) summary::before { border-left-color: var(--orange-dark); }
+.faq details:nth-child(5n + 3) summary::before { border-left-color: var(--green-dark); }
+.faq details:nth-child(5n + 4) summary::before { border-left-color: var(--blue); }
+.faq details:nth-child(5n + 5) summary::before { border-left-color: var(--purple); }
+
+.rules li:nth-child(5n + 1)::marker { color: var(--red); }
+.rules li:nth-child(5n + 2)::marker { color: var(--orange-dark); }
+.rules li:nth-child(5n + 3)::marker { color: var(--green-dark); }
+.rules li:nth-child(5n + 4)::marker { color: var(--blue); }
+.rules li:nth-child(5n + 5)::marker { color: var(--purple); }
+
+/* ---------- Dark mode toggle ---------- */
+
+.theme-toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  color: var(--ink);
+  background: transparent;
+  border: 2px solid var(--smoke);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.2s ease;
+}
+
+.theme-toggle:hover {
+  border-color: var(--red);
+  transform: rotate(-15deg);
+}
+
+.theme-toggle svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.theme-toggle .icon-sun,
+html[data-theme="dark"] .theme-toggle .icon-moon {
+  display: none;
+}
+
+html[data-theme="dark"] .theme-toggle .icon-sun {
+  display: block;
+}
+
+/* smooth fade when switching themes (only added for a moment by main.js) */
+html.theme-switching,
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease, fill 0.35s ease, filter 0.35s ease !important;
+}
+
+/* ---------- Dark mode ---------- */
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #eef1f5;
+  --slate: #bac4d1;
+  --muted: #8f9bad;
+  --smoke: #2e3240;
+  --paper: #15161c;
+  --blue: #5aaeef;
+  --purple: #c37ef0;
+  --green-dark: #3ddbae;
+  --orange-dark: #ff9a4d;
+  --mint: #11221d;
+  --lilac: #1d1828;
+  --sky: #111c28;
+}
+
+html[data-theme="dark"] .c-red { color: #ff6b80; }
+html[data-theme="dark"] #how .c-green { color: var(--green-dark); }
+
+/* the black-ink drawings become white chalk lines */
+html[data-theme="dark"] .idea img,
+html[data-theme="dark"] .warmup img,
+html[data-theme="dark"] .gear__art img,
+html[data-theme="dark"] .band__art img,
+html[data-theme="dark"] .workout img {
+  filter: invert(1) hue-rotate(180deg);
+  mix-blend-mode: screen;
+}
+
+html[data-theme="dark"] .idea:nth-child(7n + 1) { --tint: #172434; }
+html[data-theme="dark"] .idea:nth-child(7n + 2) { --tint: #2a2613; }
+html[data-theme="dark"] .idea:nth-child(7n + 3) { --tint: #2e1a20; }
+html[data-theme="dark"] .idea:nth-child(7n + 4) { --tint: #12291f; }
+html[data-theme="dark"] .idea:nth-child(7n + 5) { --tint: #2e2118; }
+html[data-theme="dark"] .idea:nth-child(7n + 6) { --tint: #251b31; }
+html[data-theme="dark"] .idea:nth-child(7n + 7) { --tint: #12292f; }
+
+html[data-theme="dark"] #how .rules {
+  background: #182e27;
+  border-color: #182e27;
+}
+
+html[data-theme="dark"] .gear__list li {
+  background: #241e31;
+}
+
+html[data-theme="dark"] .band {
+  background: #2a2311;
+}
+
+html[data-theme="dark"] .band h2 {
+  color: var(--yellow);
+}
+
+html[data-theme="dark"] .btn--dark,
+html[data-theme="dark"] .btn--dark:hover,
+html[data-theme="dark"] .btn--dark:focus-visible {
+  color: #15161c;
+  background: #eef1f5;
+}
+
+html[data-theme="dark"] .footer {
+  color: #aab5c3;
+  background: #0e0f14;
+}
+
+html[data-theme="dark"] .artist,
+html[data-theme="dark"] .skip {
+  color: #15161c;
+  background: #eef1f5;
+}
+
+html[data-theme="dark"] .toast {
+  color: #eef1f5;
+  background: #262833;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

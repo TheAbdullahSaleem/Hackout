@@ -13,8 +13,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=7">
-  <script src="js/main.js?v=5" defer></script>
+  <script src="js/theme.js?v=1"></script>
+  <link rel="stylesheet" href="css/style.css?v=8">
+  <script src="js/main.js?v=6" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -28,6 +29,10 @@
       <a href="#ideas">Ideas</a>
       <a href="#gear">Rewards</a>
       <a href="#faq">FAQ</a>
+      <button class="theme-toggle" type="button" id="themeToggle" aria-label="Dark mode" aria-pressed="false">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.2M12 19.8V22M2 12h2.2M19.8 12H22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>
+      </button>
       <a class="btn btn--small" href="https://forms.hackclub.com/hackout-rsvp" data-rsvp>RSVP</a>
     </nav>
   </header>
@@ -73,7 +78,7 @@
     <section class="section" id="how" aria-labelledby="how-title">
       <div class="wrap split">
         <div>
-          <h2 id="how-title">How it works</h2>
+          <h2 id="how-title">How it <span class="c-green">works</span></h2>
           <figure class="warmup">
             <span class="art">
               <img src="assets/orpheus/leaping_dino.png" alt="Orpheus stretching in a deep lunge" width="569" height="421" loading="lazy">
@@ -108,7 +113,7 @@
     <section class="section" id="ideas" aria-labelledby="ideas-title">
       <div class="wrap">
         <span class="workout workout--ideas"><img src="assets/workout/orpheus-running.png" alt="Orpheus running in a red sweatband" width="600" height="214"></span>
-        <h2 id="ideas-title">Need an idea?</h2>
+        <h2 id="ideas-title">Need an <span class="c-orange">idea</span>?</h2>
         <p class="intro">Orpheus, Hack Club's dinosaur, has been getting into sports. Steal one of these ideas, remix it, or bring your own.</p>
 
         <ul class="ideas">
@@ -182,7 +187,7 @@
     <section class="section" id="gear" aria-labelledby="gear-title">
       <div class="wrap gear">
         <div>
-          <h2 id="gear-title">What you get</h2>
+          <h2 id="gear-title">What you <span class="c-purple">get</span></h2>
           <p>Ship a project and we'll mail you gear you'll actually use, not stuff that ends up in a drawer. Things like:</p>
           <ul class="gear__list">
             <li>Jump ropes</li>
@@ -229,7 +234,7 @@
     <section class="section" id="faq" aria-labelledby="faq-title">
       <div class="wrap narrow">
         <span class="workout workout--faq"><img src="assets/workout/orpheus-jump-rope.png" alt="Orpheus jumping rope" width="480" height="262" loading="lazy"></span>
-        <h2 id="faq-title">FAQ</h2>
+        <h2 id="faq-title"><span class="c-blue">FAQ</span></h2>
         <div class="faq">
           <details>
             <summary>What's a YSWS?</summary>
@@ -270,7 +275,7 @@
     <section class="section end" aria-labelledby="end-title">
       <div class="wrap narrow">
         <span class="workout workout--end"><img src="assets/workout/orpheus-pushups.png" alt="Orpheus doing push-ups" width="640" height="200" loading="lazy"></span>
-        <h2 id="end-title">Questions or feedback?</h2>
+        <h2 id="end-title">Questions or <span class="c-red">feedback</span>?</h2>
         <p>Ask anything in the #hackout thread or DM us on Slack. We read every message, and your feedback shapes what HACKOUT becomes.</p>
         <div class="hero__cta">
           <a class="btn" href="https://forms.hackclub.com/hackout-rsvp" data-rsvp>RSVP</a>
