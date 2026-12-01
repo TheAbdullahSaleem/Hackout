@@ -1,11 +1,11 @@
-<!-- RSVP LINK: replace PASTE_RSVP_URL_HERE on the <html> line below with the real RSVP URL -->
+<!-- RSVP LINK: it's the data-rsvp-url on the <html> line below. Every RSVP button on the page uses it. -->
 <!doctype html>
-<html lang="en" data-rsvp-url="PASTE_RSVP_URL_HERE">
+<html lang="en" data-rsvp-url="https://forms.hackclub.com/hackout-rsvp">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>HACKOUT | Hack Club</title>
-  <meta name="description" content="Build something about health, fitness or sports. Ship it, and we'll mail you real gym and sports gear. A Hack Club YSWS for teens 18 and under.">
+  <meta name="description" content="Build something about health, fitness or sports, ship it, and we'll mail you real gym and sports gear. A free Hack Club YSWS for teens 18 and under.">
   <meta name="theme-color" content="#ec3750">
   <meta property="og:title" content="HACKOUT">
   <meta property="og:description" content="Build something about health, fitness or sports. Ship it, and we'll mail you real gym and sports gear.">
@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=6">
+  <link rel="stylesheet" href="css/style.css?v=7">
   <script src="js/main.js?v=5" defer></script>
 </head>
 <body>
@@ -35,36 +35,38 @@
   <main id="main">
 
     <section class="hero">
-      <h1 class="hero__badge">
-        <svg viewBox="0 0 480 480" role="img" aria-labelledby="badge-title">
-          <title id="badge-title">HACKOUT</title>
-          <defs>
-            <path id="arc-top" d="M68 240 A172 172 0 0 1 412 240"/>
-            <path id="arc-bottom" d="M36 240 A204 204 0 0 0 444 240"/>
-            <clipPath id="disc"><circle cx="240" cy="240" r="148"/></clipPath>
-          </defs>
-          <circle cx="240" cy="240" r="236" fill="#ec3750"/>
-          <circle cx="240" cy="240" r="223" fill="none" stroke="#fff" stroke-width="4"/>
-          <circle cx="240" cy="240" r="150" fill="#fff"/>
-          <g clip-path="url(#disc)">
-            <image class="lifter" href="assets/orpheus/MohammedMMC_Strong_Dino.png" x="108" y="112" width="264" height="264"/>
-          </g>
-          <text class="badge__text badge__text--top"><textPath href="#arc-top" startOffset="50%" text-anchor="middle">HACKOUT</textPath></text>
-          <text class="badge__text badge__text--bottom"><textPath href="#arc-bottom" startOffset="50%" text-anchor="middle">YOU SHIP &#183; WE SHIP</textPath></text>
-          <path d="M42 230 l3.5 7 7.7 1.1 -5.6 5.4 1.3 7.7 -6.9 -3.6 -6.9 3.6 1.3 -7.7 -5.6 -5.4 7.7 -1.1z" fill="#fff"/>
-          <path d="M438 230 l3.5 7 7.7 1.1 -5.6 5.4 1.3 7.7 -6.9 -3.6 -6.9 3.6 1.3 -7.7 -5.6 -5.4 7.7 -1.1z" fill="#fff"/>
-        </svg>
-      </h1>
+      <div class="hero__badge art">
+        <h1>
+          <svg viewBox="0 0 480 480" role="img" aria-labelledby="badge-title">
+            <title id="badge-title">HACKOUT</title>
+            <defs>
+              <path id="arc-top" d="M68 240 A172 172 0 0 1 412 240"/>
+              <path id="arc-bottom" d="M36 240 A204 204 0 0 0 444 240"/>
+              <clipPath id="disc"><circle cx="240" cy="240" r="148"/></clipPath>
+            </defs>
+            <circle cx="240" cy="240" r="236" fill="#ec3750"/>
+            <circle cx="240" cy="240" r="223" fill="none" stroke="#fff" stroke-width="4"/>
+            <circle cx="240" cy="240" r="150" fill="#fff"/>
+            <g clip-path="url(#disc)">
+              <image class="lifter" href="assets/orpheus/MohammedMMC_Strong_Dino.png" x="108" y="112" width="264" height="264"/>
+            </g>
+            <text class="badge__text badge__text--top"><textPath href="#arc-top" startOffset="50%" text-anchor="middle">HACKOUT</textPath></text>
+            <text class="badge__text badge__text--bottom"><textPath href="#arc-bottom" startOffset="50%" text-anchor="middle">YOU SHIP &#183; WE SHIP</textPath></text>
+            <path d="M42 230 l3.5 7 7.7 1.1 -5.6 5.4 1.3 7.7 -6.9 -3.6 -6.9 3.6 1.3 -7.7 -5.6 -5.4 7.7 -1.1z" fill="#fff"/>
+            <path d="M438 230 l3.5 7 7.7 1.1 -5.6 5.4 1.3 7.7 -6.9 -3.6 -6.9 3.6 1.3 -7.7 -5.6 -5.4 7.7 -1.1z" fill="#fff"/>
+          </svg>
+        </h1>
+        <span class="artist">by @MohammedMMC</span>
+      </div>
 
       <div class="hero__text">
-        <p class="hero__statement">Build something about health, fitness or sports.</p>
-        <p class="hero__sub">Ship it, and we'll mail you real gym and sports gear to use.</p>
+        <p class="hero__statement">Build something about <span class="c-green">health</span>, <span class="c-red">fitness</span> or <span class="c-blue">sports</span>.</p>
+        <p class="hero__sub">A game, a website, a CLI tool, a gadget. Anything goes. Ship it, and we'll mail you real gym and sports gear.</p>
         <div class="hero__cta">
           <a class="btn" href="https://forms.hackclub.com/hackout-rsvp" data-rsvp>RSVP</a>
-          <a class="textlink" href="https://hackclub.enterprise.slack.com/archives/C0CMYGR0AL9" target="_blank" rel="noopener">or say hi in #hackout &raquo;</a>
+          <a class="textlink" href="https://hackclub.enterprise.slack.com/archives/C0CMYGR0AL9" target="_blank" rel="noopener">or come say hi in #hackout &raquo;</a>
         </div>
-        <p class="hero__note">A Hack Club YSWS for teens 18 and under. Free to join.</p>
-        <p class="credit">Orpheus lifting, drawn by MohammedMMC</p>
+        <p class="hero__note">A free Hack Club YSWS (You Ship, We Ship) for teens 18 and under.</p>
       </div>
     </section>
 
@@ -73,17 +75,20 @@
         <div>
           <h2 id="how-title">How it works</h2>
           <figure class="warmup">
-            <img src="assets/orpheus/leaping_dino.png" alt="Orpheus stretching in a deep lunge" width="569" height="421" loading="lazy">
-            <figcaption>Warming up. From rawr.hackclub.com</figcaption>
+            <span class="art">
+              <img src="assets/orpheus/leaping_dino.png" alt="Orpheus stretching in a deep lunge" width="569" height="421" loading="lazy">
+              <span class="artist">by Hack Club</span>
+            </span>
+            <figcaption>Warming up.</figcaption>
           </figure>
         </div>
         <div>
           <ol class="steps">
-            <li><strong>RSVP</strong> so we know you're coming.</li>
-            <li><strong>Join <a href="https://hackclub.enterprise.slack.com/archives/C0CMYGR0AL9" target="_blank" rel="noopener">#hackout</a></strong> on the Hack Club Slack and tell us what you want to make.</li>
-            <li><strong>Build your project.</strong> Anything about health, fitness or sports: a game, a website, a CLI tool, hardware, a sports invention.</li>
-            <li><strong>Ship it.</strong> Put the code on GitHub with a README and a demo people can try.</li>
-            <li><strong>Get your gear.</strong> Once your project is approved, we mail you rewards.</li>
+            <li><strong>RSVP.</strong> Tell us you're in, so we know how much gear to get ready.</li>
+            <li><strong>Join <a href="https://hackclub.enterprise.slack.com/archives/C0CMYGR0AL9" target="_blank" rel="noopener">#hackout</a>.</strong> Say hi on the Hack Club Slack and share what you want to build.</li>
+            <li><strong>Build your project.</strong> A game, a website, a CLI tool, hardware, a new piece of sports gear. If it's about health, fitness or sports, it counts.</li>
+            <li><strong>Ship it.</strong> Put the code on GitHub with a README and a demo people can actually try.</li>
+            <li><strong>Get your gear.</strong> Once your project is approved, we mail you your rewards. Then go use them!</li>
           </ol>
 
           <div class="rules">
@@ -91,9 +96,9 @@
             <ul>
               <li>You're 18 or under.</li>
               <li>Your project is about health, fitness, sports or movement.</li>
-              <li>It's open source and has a README.</li>
+              <li>It's open source, with a README that explains what it does.</li>
               <li>People can try it: a live link, a download, or a video if it's hardware.</li>
-              <li>You made it yourself. Libraries and tutorials are fine.</li>
+              <li>It's your own work. Libraries and tutorials are fine, copying a whole project isn't.</li>
             </ul>
           </div>
         </div>
@@ -104,53 +109,71 @@
       <div class="wrap">
         <span class="workout workout--ideas"><img src="assets/workout/orpheus-running.png" alt="Orpheus running in a red sweatband" width="600" height="214"></span>
         <h2 id="ideas-title">Need an idea?</h2>
-        <p class="intro">Orpheus, Hack Club's dinosaur, has been trying out some sports. Steal any of these, or bring your own.</p>
+        <p class="intro">Orpheus, Hack Club's dinosaur, has been getting into sports. Steal one of these ideas, remix it, or bring your own.</p>
 
         <ul class="ideas">
           <li class="idea">
-            <img src="assets/orpheus/rad_skater_dino.png" alt="Orpheus riding a skateboard in sunglasses" width="513" height="666" loading="lazy">
-            <p>A skateboarding game you steer by leaning.</p>
-            <small>from rawr.hackclub.com</small>
+            <span class="art">
+              <img src="assets/orpheus/rad_skater_dino.png" alt="Orpheus riding a skateboard in sunglasses" width="513" height="666" loading="lazy">
+              <span class="artist">by @maxwofford</span>
+            </span>
+            <p>A skateboarding game you steer by tilting your phone.</p>
           </li>
           <li class="idea">
-            <img src="assets/orpheus/Merlin04_improper_posture_dino.png" alt="Orpheus bent over a desk saying ow" width="256" height="256" loading="lazy">
-            <p>A CLI tool that tells you to sit up straight.</p>
-            <small>drawn by Merlin04</small>
+            <span class="art">
+              <img src="assets/orpheus/Merlin04_improper_posture_dino.png" alt="Orpheus bent over a desk saying ow" width="256" height="256" loading="lazy">
+              <span class="artist">by @Merlin04</span>
+            </span>
+            <p>A terminal app that nags you to sit up straight.</p>
           </li>
           <li class="idea">
-            <img src="assets/orpheus/Rishav_12_dino_eating_apple.png" alt="Orpheus eating an apple" width="256" height="256" loading="lazy">
-            <p>A meal planner you'd actually use.</p>
-            <small>drawn by Rishav_12</small>
+            <span class="art">
+              <img src="assets/orpheus/Rishav_12_dino_eating_apple.png" alt="Orpheus eating an apple" width="256" height="256" loading="lazy">
+              <span class="artist">by @Rishav-12</span>
+            </span>
+            <p>A meal planner that suggests snacks you'd actually eat.</p>
           </li>
           <li class="idea">
-            <img src="assets/orpheus/Gautam_flash_Swimming_dino.png" alt="Orpheus swimming with goggles on" width="256" height="256" loading="lazy">
-            <p>A lap counter for swim practice.</p>
-            <small>drawn by Gautam_flash</small>
+            <span class="art">
+              <img src="assets/orpheus/Gautam_flash_Swimming_dino.png" alt="Orpheus swimming with goggles on" width="256" height="256" loading="lazy">
+              <span class="artist">by @Ak-Gautam</span>
+            </span>
+            <p>A waterproof lap counter for swim practice.</p>
           </li>
           <li class="idea">
-            <img src="assets/orpheus/dino_playing_cricket.png" alt="Orpheus bowling a cricket ball" width="960" height="442" loading="lazy">
-            <p>An app that measures how fast you bowl.</p>
-            <small>from rawr.hackclub.com</small>
+            <span class="art">
+              <img src="assets/orpheus/dino_playing_cricket.png" alt="Orpheus bowling a cricket ball" width="960" height="442" loading="lazy">
+              <span class="artist">by @maxwofford</span>
+            </span>
+            <p>An app that clocks how fast you bowl.</p>
           </li>
           <li class="idea">
-            <img src="assets/orpheus/peepwamic_dino_sleeps.png" alt="Orpheus curled up asleep" width="256" height="256" loading="lazy">
-            <p>A sleep tracker that's nice to you.</p>
-            <small>drawn by peepwamic</small>
+            <span class="art">
+              <img src="assets/orpheus/peepwamic_dino_sleeps.png" alt="Orpheus curled up asleep" width="256" height="256" loading="lazy">
+              <span class="artist">by @peepwamic</span>
+            </span>
+            <p>A sleep tracker that's nice to you about it.</p>
           </li>
           <li class="idea">
-            <img src="assets/orpheus/ahujaesh_drinking_dino.png" alt="Orpheus drinking through a straw" width="256" height="256" loading="lazy">
-            <p>A water reminder you won't mute after one day.</p>
-            <small>drawn by ahujaesh</small>
+            <span class="art">
+              <img src="assets/orpheus/ahujaesh_drinking_dino.png" alt="Orpheus drinking through a straw" width="256" height="256" loading="lazy">
+              <span class="artist">by @ahujaesh</span>
+            </span>
+            <p>A water reminder you won't mute by Tuesday.</p>
           </li>
           <li class="idea">
-            <img src="assets/orpheus/Furtsy_muscular_but_small_legged.png" alt="Orpheus with huge arms and tiny legs" width="256" height="256" loading="lazy">
-            <p>A website that reminds you it's leg day.</p>
-            <small>drawn by Furtsy</small>
+            <span class="art">
+              <img src="assets/orpheus/Furtsy_muscular_but_small_legged.png" alt="Orpheus with huge arms and tiny legs" width="256" height="256" loading="lazy">
+              <span class="artist">by @Furtsy</span>
+            </span>
+            <p>A website that won't let you skip leg day.</p>
           </li>
           <li class="idea">
-            <img src="assets/orpheus/orpheus-playing-hockey.png" alt="Orpheus playing hockey" width="967" height="749" loading="lazy">
-            <p>A reaction-time trainer for goalies.</p>
-            <small>from rawr.hackclub.com</small>
+            <span class="art">
+              <img src="assets/orpheus/orpheus-playing-hockey.png" alt="Orpheus playing hockey" width="967" height="749" loading="lazy">
+              <span class="artist">by @rileychou</span>
+            </span>
+            <p>A goalie reaction trainer made from LEDs and a button.</p>
           </li>
         </ul>
       </div>
@@ -160,7 +183,7 @@
       <div class="wrap gear">
         <div>
           <h2 id="gear-title">What you get</h2>
-          <p>Ship a project and we'll send you gear you'll actually use. Things like:</p>
+          <p>Ship a project and we'll mail you gear you'll actually use, not stuff that ends up in a drawer. Things like:</p>
           <ul class="gear__list">
             <li>Jump ropes</li>
             <li>Resistance bands</li>
@@ -171,11 +194,14 @@
             <li>Grip trainers</li>
             <li>Sweatbands</li>
           </ul>
-          <p class="muted">The full list, and how to earn each thing, will be posted in <a href="https://hackclub.enterprise.slack.com/archives/C0CMYGR0AL9" target="_blank" rel="noopener">#hackout</a>.</p>
+          <p class="muted">We're still stocking the shelves. The full list, and how to earn each item, goes up in <a href="https://hackclub.enterprise.slack.com/archives/C0CMYGR0AL9" target="_blank" rel="noopener">#hackout</a>.</p>
         </div>
         <figure class="gear__art">
-          <img src="assets/orpheus/citricacid2_buffdino.png" alt="Orpheus with enormous muscles" width="256" height="256" loading="lazy">
-          <figcaption>Orpheus after HACKOUT. Drawn by citricacid2.</figcaption>
+          <span class="art">
+            <img src="assets/orpheus/citricacid2_buffdino.png" alt="Orpheus with enormous muscles" width="256" height="256" loading="lazy">
+            <span class="artist">by citricacid2</span>
+          </span>
+          <figcaption>Orpheus after HACKOUT.</figcaption>
         </figure>
       </div>
     </section>
@@ -183,15 +209,17 @@
     <section class="band" id="community" aria-labelledby="community-title">
       <div class="wrap band__inner">
         <figure class="band__art">
-          <img src="assets/orpheus/kayleyseow_OrpheusAndHearts.png" alt="Orpheus smiling with hearts around" width="900" height="590" loading="lazy">
-          <figcaption>Drawn by kayleyseow</figcaption>
+          <span class="art">
+            <img src="assets/orpheus/kayleyseow_OrpheusAndHearts.png" alt="Orpheus smiling with hearts around" width="900" height="590" loading="lazy">
+            <span class="artist">by @kayleyseow</span>
+          </span>
         </figure>
         <div>
           <h2 id="community-title">Hang out in #hackout</h2>
-          <p>That's where everything happens: questions, progress updates and people cheering you on.</p>
+          <p>It's where everything happens. Share what you're building, get help when you're stuck, and cheer each other on.</p>
           <ul>
-            <li><strong><a href="https://forms.hackclub.com/hackout-rsvp" data-rsvp>RSVP</a></strong> so we know you're in. Every RSVP helps HACKOUT happen.</li>
-            <li><strong>Questions or feedback?</strong> Post in the thread or DM us. We read everything.</li>
+            <li><strong><a href="https://forms.hackclub.com/hackout-rsvp" data-rsvp>RSVP</a></strong> if you haven't yet. Every RSVP helps get HACKOUT off the ground.</li>
+            <li><strong>Questions or feedback?</strong> Post in the thread or DM us. We read every message.</li>
           </ul>
           <a class="btn btn--dark" href="https://hackclub.enterprise.slack.com/archives/C0CMYGR0AL9" target="_blank" rel="noopener">Open #hackout on Slack</a>
         </div>
@@ -205,35 +233,35 @@
         <div class="faq">
           <details>
             <summary>What's a YSWS?</summary>
-            <p>"You Ship, We Ship." You build and ship a project, and Hack Club ships you something real in return.</p>
+            <p>Short for "You Ship, We Ship". You build something real and ship it, and Hack Club ships you something real back.</p>
           </details>
           <details>
             <summary>Do I have to be sporty?</summary>
-            <p>Nope. Plenty of good health projects come from people who don't like the gym. You just need an idea and time to build it.</p>
+            <p>Not at all. Some of the best health projects come from people who avoid the gym. All you need is an idea and some time to build it.</p>
           </details>
           <details>
             <summary>What can I use to build it?</summary>
-            <p>Whatever you want. Any language, any engine, any microcontroller.</p>
+            <p>Anything you like: any language, framework, game engine or microcontroller. Pick whatever you're excited about.</p>
           </details>
           <details>
             <summary>I've never shipped anything. Can I join?</summary>
-            <p>Yes! Start small. Ask in #hackout when you get stuck, someone will help.</p>
+            <p>Yes! A small finished project beats a big unfinished one. Start small, and ask in #hackout whenever you get stuck.</p>
           </details>
           <details>
             <summary>Does it cost anything?</summary>
-            <p>No, it's free.</p>
+            <p>Nope, it's completely free.</p>
           </details>
           <details>
             <summary>When's the deadline?</summary>
-            <p>We'll post the dates in #hackout.</p>
+            <p>We'll announce the dates in #hackout, so join the channel to hear first.</p>
           </details>
           <details>
             <summary>Can my project give health advice?</summary>
-            <p>It can track, teach and motivate. It shouldn't act like a doctor. If something's medical, point people to a real one.</p>
+            <p>It can track, teach and motivate, but it shouldn't pretend to be a doctor. If something's medical, point people to a real one.</p>
           </details>
           <details>
             <summary>I have a question that isn't here.</summary>
-            <p>Ask in the <a href="https://hackclub.enterprise.slack.com/archives/C0CMYGR0AL9" target="_blank" rel="noopener">#hackout thread</a> or DM us on Slack.</p>
+            <p>Ask in the <a href="https://hackclub.enterprise.slack.com/archives/C0CMYGR0AL9" target="_blank" rel="noopener">#hackout thread</a> or DM us on Slack. No question is too small.</p>
           </details>
         </div>
       </div>
@@ -243,7 +271,7 @@
       <div class="wrap narrow">
         <span class="workout workout--end"><img src="assets/workout/orpheus-pushups.png" alt="Orpheus doing push-ups" width="640" height="200" loading="lazy"></span>
         <h2 id="end-title">Questions or feedback?</h2>
-        <p>Ask in the #hackout thread or DM us on Slack. We read everything, and it helps us make HACKOUT better.</p>
+        <p>Ask anything in the #hackout thread or DM us on Slack. We read every message, and your feedback shapes what HACKOUT becomes.</p>
         <div class="hero__cta">
           <a class="btn" href="https://forms.hackclub.com/hackout-rsvp" data-rsvp>RSVP</a>
           <a class="textlink" href="https://hackclub.enterprise.slack.com/archives/C0CMYGR0AL9" target="_blank" rel="noopener">Ask in #hackout &raquo;</a>
@@ -256,7 +284,7 @@
   <footer class="footer">
     <div class="wrap">
       <p>HACKOUT is a <a href="https://hackclub.com/" target="_blank" rel="noopener">Hack Club</a> YSWS for teenagers.</p>
-      <p>Most of the Orpheus drawings are from <a href="https://rawr.hackclub.com/" target="_blank" rel="noopener">rawr.hackclub.com</a>, made by the Hack Club community and used under the <a href="assets/orpheus/LICENSE">MIT License</a>.</p>
+      <p>Orpheus drawings from <a href="https://rawr.hackclub.com/" target="_blank" rel="noopener">rawr.hackclub.com</a> by the Hack Club community, used under the <a href="assets/orpheus/LICENSE">MIT License</a>. The workout ones were drawn for HACKOUT.</p>
     </div>
   </footer>
 

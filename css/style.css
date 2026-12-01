@@ -713,6 +713,135 @@ figcaption {
   color: var(--ink);
 }
 
+/* ---------- Color ---------- */
+
+:root {
+  --green-dark: #1f9e6e;
+  --orange-dark: #e8590c;
+  --mint: #e8f7f0;
+  --lilac: #f2ebfc;
+  --sky: #e6f1fb;
+}
+
+.hero__sub {
+  max-width: 38ch;
+}
+
+.c-green { color: var(--green-dark); }
+.c-red { color: var(--red); }
+.c-blue { color: var(--blue); }
+
+.steps li:nth-child(1)::marker { color: var(--red); }
+.steps li:nth-child(2)::marker { color: var(--orange-dark); }
+.steps li:nth-child(3)::marker { color: var(--green-dark); }
+.steps li:nth-child(4)::marker { color: var(--blue); }
+.steps li:nth-child(5)::marker { color: var(--purple); }
+
+#how {
+  background: var(--mint);
+}
+
+#how .rules {
+  background: #fff;
+  border-color: #fff;
+}
+
+#gear {
+  background: var(--lilac);
+}
+
+.gear__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  columns: auto;
+  padding: 0;
+  list-style: none;
+}
+
+.gear__list li {
+  margin: 0;
+  padding: 0.4rem 1rem;
+  font-weight: 600;
+  background: #fff;
+  border: 2px solid var(--chip, var(--red));
+  border-radius: 999px;
+}
+
+.gear__list li:nth-child(6n + 1) { --chip: var(--red); }
+.gear__list li:nth-child(6n + 2) { --chip: var(--orange); }
+.gear__list li:nth-child(6n + 3) { --chip: var(--yellow); }
+.gear__list li:nth-child(6n + 4) { --chip: var(--green); }
+.gear__list li:nth-child(6n + 5) { --chip: var(--blue); }
+.gear__list li:nth-child(6n + 6) { --chip: var(--purple); }
+
+.end {
+  padding-top: clamp(3.5rem, 8vw, 6rem);
+  background: var(--sky);
+}
+
+.footer {
+  color: #c3cdd9;
+  background: var(--ink);
+  border-top: 0;
+}
+
+.footer a {
+  color: #fff;
+}
+
+.footer a:hover {
+  color: var(--yellow);
+}
+
+/* ---------- Artist names, shown only on hover ---------- */
+
+.art {
+  position: relative;
+  display: block;
+}
+
+.artist {
+  position: absolute;
+  left: 50%;
+  bottom: 0.4rem;
+  z-index: 2;
+  padding: 0.25rem 0.7rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+  color: #fff;
+  background: var(--ink);
+  border-radius: 999px;
+  opacity: 0;
+  transform: translate(-50%, 6px);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+  pointer-events: none;
+}
+
+.art:hover .artist,
+.idea:hover .artist {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.hero__badge h1 {
+  margin: 0;
+}
+
+.hero__badge .artist {
+  bottom: -1.9rem;
+}
+
+.idea .art {
+  margin-bottom: 1rem;
+}
+
+.idea .art img {
+  margin-bottom: 0;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
