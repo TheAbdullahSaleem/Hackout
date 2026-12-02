@@ -34,21 +34,6 @@
     });
   }
 
-  // Follow the system setting until the visitor picks a theme themselves
-  var systemDark = window.matchMedia('(prefers-color-scheme: dark)');
-  function onSystemChange(event) {
-    var saved = null;
-    try {
-      saved = localStorage.getItem(THEME_KEY);
-    } catch (e) {}
-    if (!saved) setTheme(event.matches ? 'dark' : 'light', false);
-  }
-  if (systemDark.addEventListener) {
-    systemDark.addEventListener('change', onSystemChange);
-  } else if (systemDark.addListener) {
-    systemDark.addListener(onSystemChange);
-  }
-
   // RSVP links
   var rsvpUrl = (document.documentElement.getAttribute('data-rsvp-url') || '').trim();
   var rsvpReady = /^https?:\/\//i.test(rsvpUrl) && rsvpUrl.indexOf(PLACEHOLDER) === -1;

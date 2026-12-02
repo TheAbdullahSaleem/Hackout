@@ -1,13 +1,10 @@
 // Runs before the page is drawn so it never flashes the wrong theme.
-// Uses the visitor's saved choice, otherwise their system setting.
+// Uses the visitor's saved choice, otherwise the dark chalk-slate theme.
 (function () {
   var theme = null;
   try {
     theme = localStorage.getItem('hackout-theme');
   } catch (e) {}
-  if (theme !== 'dark' && theme !== 'light') {
-    var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-    theme = prefersDark ? 'dark' : 'light';
-  }
+  if (theme !== 'dark' && theme !== 'light') theme = 'dark';
   document.documentElement.setAttribute('data-theme', theme);
 })();

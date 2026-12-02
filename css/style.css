@@ -1006,6 +1006,91 @@ html[data-theme="dark"] .toast {
   background: #262833;
 }
 
+/* ---------- Palette: gym ---------- */
+/* chalk white, iron black, steel gray, safety orange (kettlebells, plates) as the only accent */
+
+:root {
+  --red: #ff5a1f;
+  --link: #c43d0a;
+  --ink: #1a1a1a;
+  --slate: #45454a;
+  --muted: #6b6b70;
+  --smoke: #dcd9d2;
+  --paper: #f4f3f0;
+  --mint: #e8e6e1;
+  --lilac: #e8e6e1;
+  --sky: #e8e6e1;
+  --band: #ffe5d8;
+  --card: #e8e6e1;
+}
+
+a { color: var(--link); }
+
+/* one text color everywhere */
+.c-green, .c-red, .c-blue, .c-orange, .c-purple,
+#how .c-green,
+html[data-theme="dark"] .c-red,
+html[data-theme="dark"] #how .c-green {
+  color: inherit;
+}
+
+/* no rainbow stripes */
+body::before,
+.footer::before {
+  display: none;
+}
+
+.ideas .idea:nth-child(n) { --tint: var(--card); }
+
+.gear__list li:nth-child(n) { --chip: #d9d4ca; }
+
+.steps li:nth-child(n)::marker,
+.rules li:nth-child(n)::marker {
+  color: var(--red);
+}
+
+.faq details:nth-child(n) summary::before {
+  border-left-color: var(--red);
+}
+
+.band { background: var(--band); }
+
+.footer { color: #c9c9cc; background: var(--ink); }
+
+/* dark mode */
+html[data-theme="dark"] {
+  --link: #ff7a45;
+  --ink: #ececee;
+  --slate: #c2c2c7;
+  --muted: #8e8e93;
+  --smoke: #34464d;
+  --paper: #1f2a2e;
+  --mint: #253338;
+  --lilac: #253338;
+  --sky: #253338;
+  --band: #33261f;
+  --card: #2a393f;
+}
+
+html[data-theme="dark"] .ideas .idea:nth-child(n) { --tint: var(--card); }
+html[data-theme="dark"] .gear__list li { background: #2a393f; }
+html[data-theme="dark"] .gear__list li:nth-child(n) { --chip: #415860; }
+html[data-theme="dark"] #how .rules { background: #33464d; border-color: #33464d; }
+html[data-theme="dark"] .band { background: var(--band); }
+html[data-theme="dark"] .band h2 { color: inherit; }
+html[data-theme="dark"] .steps li:nth-child(4)::marker,
+html[data-theme="dark"] .rules li:nth-child(5n + 5)::marker { color: var(--red); }
+html[data-theme="dark"] .faq details:nth-child(5n + 5) summary::before { border-left-color: var(--red); }
+html[data-theme="dark"] .footer { color: #a9b6ba; background: #172023; }
+
+/* chalk dust on the slate */
+html[data-theme="dark"] body,
+html[data-theme="dark"] #how,
+html[data-theme="dark"] #gear,
+html[data-theme="dark"] .end {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
