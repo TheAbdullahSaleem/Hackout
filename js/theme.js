@@ -1,5 +1,5 @@
 // Runs before the page is drawn so it never flashes the wrong theme.
-// Uses the visitor's saved choice, otherwise the dark chalk-slate theme.
+// Uses the visitor's saved choice, otherwise the dark charcoal theme.
 (function () {
   var theme = null;
   try {
