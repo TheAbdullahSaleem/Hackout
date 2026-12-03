@@ -55,23 +55,30 @@ python -m http.server 5500
 
 ## Going live (when the keys arrive)
 
-1. **Slack app** at https://api.slack.com/apps: turn on *Sign in with Slack*, add the redirect URL
-   `https://YOUR-API-DOMAIN/api/auth/callback`, and copy the client ID and secret.
+Everything is built. Going live is only keys and settings:
+
+1. **Slack app** at https://api.slack.com/apps: turn on *Sign in with Slack* (OpenID Connect) and add the
+   redirect URL `https://YOUR-API-DOMAIN/api/auth/callback`. Copy the client ID and secret.
 2. **Hackatime** API key.
-3. **Airtable** personal access token with `data.records:read` and `data.records:write`, and a base
-   with the tables below.
-4. In `portal/server`, copy `.env.example` to `.env` and fill everything in. Never commit `.env`.
-5. Run the server (Node 18 or newer, no `npm install` needed):
+3. **Airtable**: make an empty base and a personal access token with the scopes
+   `schema.bases:read`, `schema.bases:write`, `data.records:read`, `data.records:write`.
+4. In `portal/server`, copy `.env.example` to `.env` and paste in the keys, plus a random `SESSION_SECRET`.
+   Never commit `.env` (it's already in `.gitignore`).
+5. Build the Airtable tables and stock the shop with one command:
    ```
    cd portal/server
-   node server.js
+   node setup-airtable.js
    ```
-   Check http://localhost:8787/api/health. It shows which parts are set up.
-6. Host the server somewhere with HTTPS (Railway, Render, Fly.io, a VPS...) and set `PUBLIC_URL`
-   and `FRONTEND_ORIGINS` to match.
-7. Put the server's address in `portal/js/config.js` as `apiBase`. Demo mode turns off by itself.
+6. Host the server (Node 18+, or use the included `Dockerfile` on Railway, Render or Fly.io).
+   Set the same `.env` values on the host, with `PUBLIC_URL` = the server's address and
+   `FRONTEND_ORIGINS=https://theabdullahsaleem.github.io`.
+   Check `https://YOUR-API-DOMAIN/api/health`: every part should say `true`.
+7. In `portal/js/config.js`, set `apiBase: 'https://YOUR-API-DOMAIN'`, then commit and push.
+   Demo mode switches off by itself.
 
 Until a key is added, that part of the API answers with a clear "not set up yet" message instead of crashing.
+Hackatime is WakaTime-compatible; if its API paths differ from what `hackatimeStats()` in `server.js` uses,
+that one function is the only place to adjust.
 
 ## Airtable tables
 
@@ -109,10 +116,15 @@ attachment field in Airtable.
 
 ## How plates work
 
-Reviewers approve projects in Airtable and fill in `Plates Awarded` (and `Hours`).
-Your balance = plates from approved projects − plates spent on orders that aren't cancelled.
-The server always works out the balance itself before accepting an order, so it can't be faked
-from the browser. The plate amounts and prices in demo mode are only examples.
+- **Earning:** every approved hour of work earns **10 plates**. When a reviewer sets a project to
+  `approved` in Airtable, the server uses `Hours x 10` unless they type a different number into
+  `Plates Awarded` (for bonuses or adjustments).
+- **Spending:** in the shop, **10 plates is worth about $5**, so price items at
+  (dollar cost / 5) x 10 plates. A $20 jump rope = 40 plates. The starter items already follow this.
+- **Balance** = plates from approved projects minus plates spent on orders that aren't cancelled.
+  The server always works it out itself before accepting an order, so it can't be faked from the browser.
+- The rates live in `js/config.js` (`economy`) for what the pages show, and `PLATES_PER_HOUR` in
+  `server/.env` for what the server awards. Keep them the same if you ever change them.
 
 ## API
 

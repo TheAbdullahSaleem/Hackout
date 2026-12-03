@@ -51,6 +51,22 @@
     return HO.num(n) + ' ' + word;
   };
 
+  var ECON = cfg.economy || { platesPerHour: 10, usdPerTenPlates: 5 };
+  HO.economy = ECON;
+
+  // Rough dollar value of some plates, e.g. 40 -> "$20".
+  HO.usd = function (plates) {
+    var value = (plates / 10) * ECON.usdPerTenPlates;
+    return '$' + (value % 1 ? value.toFixed(2) : value.toLocaleString());
+  };
+
+  // Plates a project would earn for its hours.
+  HO.platesFor = function (hours) {
+    return Math.round((hours || 0) * ECON.platesPerHour);
+  };
+
+  HO.economyLine = 'Every approved hour earns ' + ECON.platesPerHour + ' plates, and 10 plates is worth about $' + ECON.usdPerTenPlates + ' in the shop.';
+
   var STATUS = {
     draft: 'Draft',
     in_review: 'In review',

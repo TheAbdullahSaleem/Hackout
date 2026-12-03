@@ -10,7 +10,7 @@
     main.innerHTML =
       '<div class="wrap">' +
       '<div class="page-head"><div><h1>Projects</h1>' +
-      '<p>Build something about health, fitness or sports. When it\'s ready, submit it for review. Approved projects earn plates.</p></div>' +
+      '<p>Build something about health, fitness or sports. When it\'s ready, submit it for review. ' + HO.esc(HO.economyLine) + '</p></div>' +
       '<button class="btn" type="button" id="newProject">+ New project</button></div>' +
       '<div class="toolbar">' +
       '<div class="segmented" role="group" aria-label="Which projects">' +
@@ -125,7 +125,9 @@
       '<div class="card__top"><h3>' + HO.esc(p.name) + '</h3>' + HO.chip(p.status) + '</div>' +
       (p.description ? '<p>' + HO.esc(p.description) + '</p>' : '<p class="muted">No description yet.</p>') +
       '<div class="card__meta"><span>' + (p.type === 'hardware' ? 'Hardware' : 'Software') + '</span><span>' + HO.hours(p.hours) + ' logged</span>' +
-      (p.platesAwarded ? '<span class="price">' + HO.plateIcon + HO.plates(p.platesAwarded) + ' earned</span>' : '') +
+      (p.platesAwarded
+        ? '<span class="price">' + HO.plateIcon + HO.plates(p.platesAwarded) + ' earned</span>'
+        : p.hours ? '<span>About ' + HO.plates(HO.platesFor(p.hours)) + ' if approved</span>' : '') +
       '<span>Updated ' + HO.ago(p.updatedAt) + '</span></div>' +
       (p.status === 'changes_requested' && p.reviewNote ? '<div class="note"><strong>Reviewer note:</strong> ' + HO.esc(p.reviewNote) + '</div>' : '') +
       (missing.length ? '<div class="todo"><strong>Still needed to submit:</strong> ' + missing.map(function (m) { return HO.esc(m.label.charAt(0).toLowerCase() + m.label.slice(1)); }).join(', ') + '</div>' : '') +

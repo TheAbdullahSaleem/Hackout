@@ -29,6 +29,8 @@ const config = {
   frontendOrigins: env('FRONTEND_ORIGINS', 'http://localhost:5500').split(',').map((s) => s.trim()).filter(Boolean),
   sessionSecret: env('SESSION_SECRET'),
   cookieSameSite: env('COOKIE_SAMESITE', 'None'),
+  // Every approved hour earns this many plates (10 plates is worth about $5 in the shop).
+  platesPerHour: Number(env('PLATES_PER_HOUR', '10')),
   slack: {
     clientId: env('SLACK_CLIENT_ID'),
     clientSecret: env('SLACK_CLIENT_SECRET'),
@@ -241,7 +243,11 @@ const projectFromRecord = (r) => ({
   hackatimeProject: r.fields['Hackatime Project'] || '',
   hours: Number(r.fields['Hours'] || 0),
   status: r.fields['Status'] || 'draft',
-  platesAwarded: Number(r.fields['Plates Awarded'] || 0),
+  // Reviewers can set Plates Awarded by hand; if they leave it empty, approved projects
+  // earn hours x PLATES_PER_HOUR.
+  platesAwarded: r.fields['Plates Awarded'] != null && r.fields['Plates Awarded'] !== ''
+    ? Number(r.fields['Plates Awarded'])
+    : r.fields['Status'] === 'approved' ? Math.round(Number(r.fields['Hours'] || 0) * config.platesPerHour) : 0,
   reviewNote: r.fields['Review Note'] || '',
   author: r.fields['Slack Handle'] || '',
   createdAt: r.fields['Created'] || r.createdTime,
