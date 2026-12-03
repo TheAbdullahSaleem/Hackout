@@ -1,1 +1,3 @@
 themes/
+.env
+portal/server/.env
